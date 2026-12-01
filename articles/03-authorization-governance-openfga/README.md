@@ -24,7 +24,7 @@
    - [Finding 7: Catching Orphaned Access & The Emergency Kill Switch](#finding-7-catching-orphaned-access--the-emergency-kill-switch)
    - [Finding 8: Versioning, Rollback & Automated Policy Testing](#finding-8-versioning-rollback--automated-policy-testing)
 7. [Production Authorization Governance Checklist](#7-production-authorization-governance-checklist)
-8. [What's Next: Runtime Governance & AI Guardrails](#8-whats-next-runtime-governance--ai-guardrails)
+8. [What's Next: Policy Governance with Open Policy Agent (OPA)](#8-whats-next-policy-governance-with-open-policy-agent-opa)
 9. [Conclusion](#9-conclusion)
 
 ---
@@ -384,11 +384,13 @@ For example, if an engineer accidentally edits `define can_delete: owner` to `de
 
 ---
 
-## 8. What's Next: Runtime Governance & AI Guardrails
+## 8. What's Next: Policy Governance with Open Policy Agent (OPA)
 
-Even with bulletproof **Human Identity (Keycloak)**, **Agent Identity (SPIFFE/SPIRE)**, and **Fine-Grained Authorization (OpenFGA)**, one attack surface remains: *what happens inside the prompt and response stream itself?*
+With **Keycloak** (human identity), **SPIFFE/SPIRE** (agent workload identity), and **OpenFGA** (fine-grained relationship-based authorization), our system now knows *who* is acting and *which resources* they are connected to.
 
-If an attacker embeds a hidden prompt injection inside a document the user *is* authorized to read, or tries to exfiltrate PII through the LLM's output, identity and authorization alone aren't enough—you need **Runtime Governance & Deterministic AI Guardrails**. In **Article 04**, we will explore multi-tier input/output guardrails, prompt-injection defense, and tool-call sanitization to complete the enterprise AI defense-in-depth stack.
+Yet real enterprises also enforce broader **organizational, compliance, and operational policies** that go beyond user-to-resource relationships—such as restricting which models can process PII, blocking destructive tool payloads, enforcing regional data-residency rules, or requiring time-window and approval gates across every microservice.
+
+In **Article 04: Policy Governance with Open Policy Agent (OPA)**, we will dive deep into declarative **Policy-as-Code** using OPA and Rego—showing how OPA complements OpenFGA to govern *how* AI agents behave, not just *what* they can touch.
 
 ---
 

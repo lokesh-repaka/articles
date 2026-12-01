@@ -18,7 +18,7 @@
 | **01** | [**The Missing Guardrail in AI: Why "Prompt Rules" Won't Save You and How Identity Governance Protects Production**](articles/01-ai-and-identity-governance/README.md) | AI Governance fundamentals, Replit DB drop & frontier model sandbox escape postmortems, Keycloak Human IAM, OPA policy gates, and a glimpse into SPIFFE/SPIRE. | [Companion Code](articles/01-ai-and-identity-governance/code/) | ✅ Published |
 | **02** | [**Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems**](articles/02-agent-identity-governance-spiffe-spire/README.md) | Multi-agent authentication problem, SPIFFE vs. SPIRE, Trust Domains, 7-step Node & Workload Attestation, Workload vs. Logical Agent identity, and hands-on LangGraph + Docker + mTLS lab. | [Hands-On Lab Repo](https://github.com/data-guru0/SPIFEE-SPIRE-Agent-Identity-Governance.git) | ✅ Published |
 | **03** | [**Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Humans and AI Agents**](articles/03-authorization-governance-openfga/README.md) | Solving NexaBank's 8 compliance findings, dual-identity (Keycloak + SPIRE → OpenFGA) checks, Maker-Checker SoD, conditional agent caps, orphaned JML cleanup, and policy CI/CD testing. | [Hands-On Lab Repo](https://github.com/data-guru0/OpenFGA-Auhtorization-Governance.git) | ✅ Published |
-| **04** | **Deterministic Safety: Designing Multi-Tier Guardrails and Jailbreak Defense for Agentic Tool-Use** | LLM Guardrails, NeMo Guardrails, Tool-calling sanitization, and output verification pipelines. | Coming Soon | 📝 Planned |
+| **04** | **Policy Governance with Open Policy Agent (OPA): Declarative Policy-as-Code for Enterprise AI Systems** | Writing deterministic Rego policies, separating authorization (OpenFGA) from broader policy governance (OPA), compliance rules, and policy testing. | Coming Next | 📝 Planned |
 
 ---
 
@@ -75,7 +75,7 @@ docker-compose up -d
     ├── 03-authorization-governance-openfga/
     │   ├── README.md                          <-- Article 03: Fine-grained ReBAC with OpenFGA
     │   └── images/                            <-- 5 custom OpenFGA & JML lifecycle diagrams
-    └── 04-runtime-guardrails/                 <-- Upcoming: Multi-tier AI runtime guardrails
+    └── 04-policy-governance-opa/              <-- Upcoming: Policy-as-Code with Open Policy Agent (OPA)
 ```
 
 ---
