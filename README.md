@@ -4,6 +4,7 @@
 [![Articles](https://img.shields.io/badge/Articles-Published-success.svg)](articles/)
 [![Keycloak](https://img.shields.io/badge/IAM-Keycloak_24+-red.svg)](https://www.keycloak.org/)
 [![SPIFFE/SPIRE](https://img.shields.io/badge/Zero--Trust-SPIFFE%2FSPIRE-blueviolet.svg)](https://spiffe.io/)
+[![OpenFGA](https://img.shields.io/badge/ReBAC-OpenFGA-purple.svg)](https://openfga.dev/)
 [![Policy-as-Code](https://img.shields.io/badge/Policy--Engine-Open_Policy_Agent-green.svg)](https://www.openpolicyagent.org/)
 
 > A curated, engineering-first repository of deep-dive architectural guides, real-world failure analyses, production blueprints, and hands-on implementations for securing and governing Autonomous AI Agents in enterprise environments.
@@ -16,7 +17,7 @@
 | :-: | :--- | :--- | :---: | :-: |
 | **01** | [**The Missing Guardrail in AI: Why "Prompt Rules" Won't Save You and How Identity Governance Protects Production**](articles/01-ai-and-identity-governance/README.md) | AI Governance fundamentals, Replit DB drop & frontier model sandbox escape postmortems, Keycloak Human IAM, OPA policy gates, and a glimpse into SPIFFE/SPIRE. | [Companion Code](articles/01-ai-and-identity-governance/code/) | ✅ Published |
 | **02** | [**Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems**](articles/02-agent-identity-governance-spiffe-spire/README.md) | Multi-agent authentication problem, SPIFFE vs. SPIRE, Trust Domains, 7-step Node & Workload Attestation, Workload vs. Logical Agent identity, and hands-on LangGraph + Docker + mTLS lab. | [Hands-On Lab Repo](https://github.com/data-guru0/SPIFEE-SPIRE-Agent-Identity-Governance.git) | ✅ Published |
-| **03** | **Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Multi-Agent AI Systems** | Replacing static allowlists with OpenFGA (Google Zanzibar), modeling `(subject, relation, object)` tuples for agents & humans, and dynamic tool/data authorization. | Coming Next | 📝 Planned |
+| **03** | [**Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Humans and AI Agents**](articles/03-authorization-governance-openfga/README.md) | Solving NexaBank's 8 compliance findings, dual-identity (Keycloak + SPIRE → OpenFGA) checks, Maker-Checker SoD, conditional agent caps, orphaned JML cleanup, and policy CI/CD testing. | [Hands-On Lab Repo](https://github.com/data-guru0/OpenFGA-Auhtorization-Governance.git) | ✅ Published |
 | **04** | **Deterministic Safety: Designing Multi-Tier Guardrails and Jailbreak Defense for Agentic Tool-Use** | LLM Guardrails, NeMo Guardrails, Tool-calling sanitization, and output verification pipelines. | Coming Soon | 📝 Planned |
 
 ---
@@ -35,6 +36,13 @@
 * **Two-Level Attestation & Short-Lived SVIDs:** Node Attestation + Kernel-Level Workload Attestation eliminating static API keys and self-declared names.
 * **Workload vs. Logical Agent Identity:** Isolating multi-agent frameworks into dedicated workloads for granular zero-trust attribution.
 * **Hands-On Lab:** Stopping a `fake-agent` impersonation attack against a LangGraph research workflow using Docker, SPIRE, and Mutual TLS (mTLS).
+
+### Article 03: Authorization Governance with OpenFGA
+👉 **[Read Article 03 Here](articles/03-authorization-governance-openfga/README.md)**
+* **From RBAC to ReBAC:** Separating Authorization Models (rules) from Relationship Tuples (facts) to scope access by `user → group → case → document`.
+* **Stopping the Confused Deputy:** Enforcing dual OpenFGA checks on **both** the Keycloak human identity and the SPIRE agent identity.
+* **Maker-Checker SoD & Conditional Agent Limits:** Encoding `reviewer but not preparer` exclusions and runtime transaction ceilings (`within_limit`) in `.fga` rules.
+* **Day-2 Operations:** Auditing with `list-users`/`list-objects`, catching orphaned JML access, emergency kill switches, immutable model rollbacks, and `fga model test`.
 
 ---
 
@@ -64,7 +72,10 @@ docker-compose up -d
     ├── 02-agent-identity-governance-spiffe-spire/
     │   ├── README.md                          <-- Article 02: SPIFFE/SPIRE & mTLS for AI Agents
     │   └── images/                            <-- 6 custom SPIFFE/SPIRE & mTLS diagrams
-    └── 03-openfga-authorization-governance/   <-- Upcoming: Fine-grained ReBAC with OpenFGA
+    ├── 03-authorization-governance-openfga/
+    │   ├── README.md                          <-- Article 03: Fine-grained ReBAC with OpenFGA
+    │   └── images/                            <-- 5 custom OpenFGA & JML lifecycle diagrams
+    └── 04-runtime-guardrails/                 <-- Upcoming: Multi-tier AI runtime guardrails
 ```
 
 ---

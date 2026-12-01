@@ -448,13 +448,15 @@ That single line works for a 4-container demo—but it breaks down immediately i
 
 Hardcoding `ALLOWED_IDS` inside every microservice becomes unmaintainable. You need a dedicated **Authorization Governance** layer.
 
-### Sneak Peek into Article 03: Fine-Grained Authorization with OpenFGA
+### Continue the Series — Article 03: Fine-Grained Authorization with OpenFGA
 
-In the next article in this series, we will introduce **OpenFGA** (a CNCF project inspired by Google's Zanzibar authorization system) to build **Relationship-Based Access Control (ReBAC)** for multi-agent AI systems:
+Ready to replace hardcoded allowlists with fine-grained, Relationship-Based Access Control (ReBAC)? Read the next article in the series:
 
-* **Authentication + Authorization Together:** SPIFFE/SPIRE proves *which* agent is calling (`spiffe://bank.internal/agent/research`), Keycloak proves *which* human initiated the request, and **OpenFGA** decides *what* that identity is permitted to access.
-* **Relationship Tuples:** Modeling permissions declaratively as `(user/agent, relation, object)` tuples—for example: `agent:research` has `can_invoke` on `tool:search_internal_docs`, or `user:rahul` has `viewer` on `folder:q3_audit`.
-* **Dynamic, Centralized Policy Evaluation:** Revoking an agent's tool permission or updating a team's access happens in milliseconds via OpenFGA without touching a single line of agent code.
+👉 [**Article 03: Authorization Governance with OpenFGA — Relationship-Based Access Control (ReBAC) for Humans and AI Agents**](../03-authorization-governance-openfga/README.md)
+
+* **Authentication + Authorization Together:** SPIFFE/SPIRE proves *which* agent is calling (`spiffe://bank.internal/agent/research`), Keycloak proves *which* human initiated the request, and **OpenFGA** checks *both* before granting access.
+* **Relationship Tuples & Exclusions:** Modeling `(subject, relation, object)` tuples, Maker-Checker Separation of Duties (`but not`), and runtime transaction caps (`with within_limit`).
+* **Day-2 Governance:** Auditing via `list-users`/`list-objects`, catching orphaned JML access, emergency kill switches, and testing authorization models like code (`fga model test`).
 
 ---
 
