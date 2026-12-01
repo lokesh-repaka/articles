@@ -14,25 +14,27 @@
 
 | # | Article Title | Core Focus | Architecture & Code | Status |
 | :-: | :--- | :--- | :---: | :-: |
-| **01** | [**The Missing Guardrail in AI: Why "Prompt Rules" Won't Save You and How Identity Governance Protects Production**](articles/01-ai-and-identity-governance/README.md) | AI Governance fundamentals, Replit DB drop & OpenAI sandbox escape postmortems, Keycloak Human IAM, SPIFFE/SPIRE Workload Identity, OPA policy gates. | [Companion Code](articles/01-ai-and-identity-governance/code/) | ✅ Published |
-| **02** | **Deterministic Safety: Designing Multi-Tier Guardrails and Jailbreak Defense for Agentic Tool-Use** | LLM Guardrails, NeMo Guardrails, Tool-calling sanitization, and output verification pipelines. | Coming Soon | 📝 Planned |
-| **03** | **Zero-Trust Workload Attestation for Multi-Agent Systems in Kubernetes** | Advanced SPIRE Server/Agent deployment, kernel-level PID/cgroup attestation, and mTLS mesh for autonomous agents. | Coming Soon | 📝 Planned |
-| **04** | **Enterprise Identity Lifecycle (JML) & Separation of Duties (SoD) in Agentic Workflows** | Event-driven Joiner-Mover-Leaver automation with Keycloak events, Kafka triggers, and privilege creep prevention. | Coming Soon | 📝 Planned |
+| **01** | [**The Missing Guardrail in AI: Why "Prompt Rules" Won't Save You and How Identity Governance Protects Production**](articles/01-ai-and-identity-governance/README.md) | AI Governance fundamentals, Replit DB drop & frontier model sandbox escape postmortems, Keycloak Human IAM, OPA policy gates, and a glimpse into SPIFFE/SPIRE. | [Companion Code](articles/01-ai-and-identity-governance/code/) | ✅ Published |
+| **02** | [**Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems**](articles/02-agent-identity-governance-spiffe-spire/README.md) | Multi-agent authentication problem, SPIFFE vs. SPIRE, Trust Domains, 7-step Node & Workload Attestation, Workload vs. Logical Agent identity, and hands-on LangGraph + Docker + mTLS lab. | [Hands-On Lab Repo](https://github.com/data-guru0/SPIFEE-SPIRE-Agent-Identity-Governance.git) | ✅ Published |
+| **03** | **Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Multi-Agent AI Systems** | Replacing static allowlists with OpenFGA (Google Zanzibar), modeling `(subject, relation, object)` tuples for agents & humans, and dynamic tool/data authorization. | Coming Next | 📝 Planned |
+| **04** | **Deterministic Safety: Designing Multi-Tier Guardrails and Jailbreak Defense for Agentic Tool-Use** | LLM Guardrails, NeMo Guardrails, Tool-calling sanitization, and output verification pipelines. | Coming Soon | 📝 Planned |
 
 ---
 
-## 🚀 Quick Navigation: Featured Article
+## 🚀 Quick Navigation: Published Articles
 
 ### Article 01: The Missing Guardrail in AI & Identity Governance
-👉 **[Read the Full Article Here](articles/01-ai-and-identity-governance/README.md)**
-
-#### Key Takeaways:
+👉 **[Read Article 01 Here](articles/01-ai-and-identity-governance/README.md)**
 * **Natural language is not an authorization boundary:** Telling an AI *"DO NOT touch production"* in a system prompt is advice, not governance.
-* **The Highway Analogy:** AI Model = The Driver; AI Governance = Guardrails, traffic lights, speed limits, police, and licensing.
-* **The Two Halves of Identity:** 
-  * **Human IAM:** Keycloak (Realms, Client Roles, JML Lifecycle, SoD).
-  * **Workload Identity:** SPIFFE/SPIRE (Zero-trust attestation, short-lived SVIDs, Workload vs. Logical Agent identity).
+* **Human IAM with Keycloak:** Realms, Client Roles, JML Lifecycle, and Separation of Duties (SoD).
 * **Deterministic Policy Gates:** Mechanically blocking destructive actions (`DROP`, `DELETE`) with Open Policy Agent before reaching production data.
+
+### Article 02: Agent Identity Governance with SPIFFE & SPIRE
+👉 **[Read Article 02 Here](articles/02-agent-identity-governance-spiffe-spire/README.md)**
+* **Authentication vs. Authorization:** Why SPIFFE/SPIRE proves *which* agent is calling before any policy engine decides *what* it can do.
+* **Two-Level Attestation & Short-Lived SVIDs:** Node Attestation + Kernel-Level Workload Attestation eliminating static API keys and self-declared names.
+* **Workload vs. Logical Agent Identity:** Isolating multi-agent frameworks into dedicated workloads for granular zero-trust attribution.
+* **Hands-On Lab:** Stopping a `fake-agent` impersonation attack against a LangGraph research workflow using Docker, SPIRE, and Mutual TLS (mTLS).
 
 ---
 
@@ -56,19 +58,13 @@ docker-compose up -d
 ├── README.md                                  <-- Master series index & roadmap
 └── articles/
     ├── 01-ai-and-identity-governance/
-    │   ├── README.md                          <-- Comprehensive technical article
-    │   ├── images/                            <-- Hand-drawn & vector architectural diagrams
-    │   │   ├── ai_governance_safety_highway.jpg
-    │   │   ├── ai_incidents_infographic.jpg
-    │   │   ├── identity_lifecycle_and_iga.png
-    │   │   ├── keycloak_human_identity_governance.png
-    │   │   └── spiffe_spire_workload_identity.png
-    │   └── code/                              <-- Runnable companion implementation
-    │       ├── docker-compose.yml
-    │       ├── main.py
-    │       └── policies/
-    │           └── governance.rego
-    └── 02-upcoming-topic/                     <-- Future articles follow the same modular pattern
+    │   ├── README.md                          <-- Article 01: AI Governance, Keycloak IAM & OPA
+    │   ├── images/                            <-- Architectural diagrams
+    │   └── code/                              <-- Runnable Keycloak + OPA + FastAPI lab
+    ├── 02-agent-identity-governance-spiffe-spire/
+    │   ├── README.md                          <-- Article 02: SPIFFE/SPIRE & mTLS for AI Agents
+    │   └── images/                            <-- 6 custom SPIFFE/SPIRE & mTLS diagrams
+    └── 03-openfga-authorization-governance/   <-- Upcoming: Fine-grained ReBAC with OpenFGA
 ```
 
 ---

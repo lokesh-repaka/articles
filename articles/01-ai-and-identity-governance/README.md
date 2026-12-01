@@ -1,6 +1,6 @@
 # The Missing Guardrail in AI: Why "Prompt Rules" Won't Save You and How Identity Governance Protects Production
 
-*A comprehensive technical guide to AI Governance, real-world agent disasters, Human IAM with Keycloak, Machine Workload Identity with SPIFFE/SPIRE, and deterministic policy enforcement.*
+*A comprehensive technical guide to AI Governance, real-world agent disasters, Human IAM with Keycloak, deterministic policy enforcement with OPA, and a preview of Workload Identity with SPIFFE/SPIRE.*
 
 ---
 
@@ -18,10 +18,7 @@
    - [The Enterprise Scenario: Banking AI Assistant](#the-enterprise-scenario-banking-ai-assistant)
    - [Core Keycloak Building Blocks](#core-keycloak-building-blocks)
    - [RBAC Deep Dive: Realm Roles vs. Client Roles](#rbac-deep-dive-realm-roles-vs-client-roles)
-6. [Machine & Workload Identity: SPIFFE & SPIRE](#6-machine--workload-identity-spiffe--spire)
-   - [The Static Secret Trap](#the-static-secret-trap)
-   - [SPIFFE/SPIRE Architecture & Step-by-Step Flow](#spiffespire-architecture--step-by-step-flow)
-   - [Workload Identity vs. Logical Agent Identity](#workload-identity-vs-logical-agent-identity)
+6. [Beyond Humans: A Glimpse into Agent & Workload Identity (SPIFFE/SPIRE)](#6-beyond-humans-a-glimpse-into-agent--workload-identity-spiffespire)
 7. [Hands-On Implementation: Building the Governed AI Assistant](#7-hands-on-implementation-building-the-governed-ai-assistant)
    - [Architecture Blueprint](#architecture-blueprint)
    - [1. Infrastructure Setup (`docker-compose.yml`)](#1-infrastructure-setup-docker-composeyml)
@@ -247,75 +244,19 @@ Understanding the distinction between Realm Roles and Client Roles is vital for 
 
 ---
 
-## 6. Machine & Workload Identity: SPIFFE & SPIRE
+## 6. Beyond Humans: A Glimpse into Agent & Workload Identity (SPIFFE/SPIRE)
 
-Human identity governance handles the user sitting at the keyboard. But modern AI systems are distributed networks of microservices, vector databases, background workers, and automated tools communicating across private clusters.
+Human identity governance with Keycloak answers a critical half of the security equation: *who is the person sitting at the keyboard, and what enterprise roles do they hold?*
 
-How does the **AI Backend** authenticate to the **Core Ledger API** or **Internal Vector Store**?
+However, modern AI applications are rarely monolithic scripts. They are distributed networks of autonomous agents, orchestrators, tool servers, and microservices talking to internal APIs and databases. Relying on hardcoded API keys or self-declared agent names (`"agent_name": "payment-agent"`) creates a massive blind spot: **how does a downstream service cryptographically prove *which* AI agent is actually calling it?**
 
-![Workload Identity: SPIFFE & SPIRE for Autonomous AI Agents](images/spiffe_spire_workload_identity.png)
+This is where **Workload Identity Governance** enters the picture, powered by two open-source CNCF standards:
+* **SPIFFE** (*Secure Production Identity Framework for Everyone*): The open specification defining a universal identity format (`spiffe://<trust-domain>/<workload-path>`) and short-lived cryptographic credentials (**SVIDs**).
+* **SPIRE** (*SPIFFE Runtime Environment*): The production runtime that attests nodes and workloads at the OS/cluster level, automatically issuing and rotating identities—eliminating static secrets entirely.
 
-### The Static Secret Trap
-
-Historically, developers solved service-to-service authentication by generating long-lived API keys, service account tokens, or database passwords and baking them into environment variables:
-
-```bash
-# ANTI-PATTERN: The static credential trap in production
-DATABASE_URL="postgres://admin:SuperSecretPassword123@db.prod.bank:5432/core_banking"
-PAYMENT_API_KEY="sk_live_998877665544332211"
-```
-
-If an autonomous coding agent, a malicious prompt injection, or a container escape breaches the runtime container (as in the frontier model incident), **the attacker inherits those static keys forever**. The credentials can be exported and used from any IP address on the internet until manually revoked.
-
-Zero-Trust architectures dictate that **machines must authenticate dynamically using cryptographic identity without static shared secrets**.
-
----
-
-### SPIFFE/SPIRE Architecture & Step-by-Step Flow
-
-* **SPIFFE** (*Secure Production Identity Framework for Everyone*) is an open-source standard defining a universal identity format for workloads.
-* **SPIRE** (*SPIFFE Runtime Environment*) is the production-ready reference implementation.
-
-* **SPIFFE ID Pattern:** `spiffe://<trust-domain>/<workload-path>` (e.g., `spiffe://bank.internal/ns/ai/sa/invoice-agent`)
-* **SVID Lifetime:** Short-lived X.509 certificate or JWT rotating automatically every 5–10 minutes.
-
-#### The Step-by-Step Attestation Process:
-
-1. **The SPIRE Server** is deployed in a secure cluster zone. It acts as the central Trust Authority managing registration entries and root signing keys for the trust domain (`bank.internal`).
-2. **The SPIRE Agent** runs as a `DaemonSet` on every worker node in the cluster.
-3. **Node Attestation:** The SPIRE Agent proves its identity to the SPIRE Server using hardware- or cloud-rooted proofs (e.g., AWS Instance Identity Documents, GCP Service Account tokens, TPM chips, or Kubernetes Service Account tokens).
-4. **Workload Attestation:** When the AI Agent container boots up, it contacts the local SPIRE Agent over a local Unix domain socket (`/tmp/spire-agent/public/api.sock`). It presents no password. Instead, the SPIRE Agent inspects the operating system kernel:
-   * What is the caller's Linux Process ID (PID)?
-   * What is its User ID (UID) and Group ID (GID)?
-   * What is its container image hash and Kubernetes namespace?
-5. **SVID Issuance:** If the kernel attributes match a pre-registered policy, the SPIRE Agent mints a short-lived **SPIFFE Verifiable Identity Document (SVID)**—an X.509 certificate or signed JWT.
-6. **Automatic Rotation:** The SVID carries a lifetime of only 5 to 10 minutes. The SPIRE Agent continuously rotates the certificate in the background.
-
-If an attacker escapes the container, they find no static API keys to steal. Any exfiltrated certificate becomes cryptographically invalid within minutes.
-
----
-
-### Workload Identity vs. Logical Agent Identity
-
-There is a subtle, critical nuance when applying SPIFFE to modern AI agent systems:
-
-> **SPIRE natively identifies Workloads (the operating system process or Kubernetes Pod). It does NOT natively distinguish between different logical agents executing inside the same Python process.**
-
-Consider a multi-agent framework (such as LangGraph, CrewAI, or AutoGen) where a single Python container hosts three distinct subagents:
-* **The Planner Agent**
-* **The Code Generation Agent**
-* **The Database Execution Agent**
-
-If all three agents run within the same container, they share the same OS process ID and memory space. Consequently, the SPIRE Agent will issue a single SVID representing the container:
-
-`spiffe://bank.internal/ns/ai-services/sa/multi-agent-worker`
-
-If the Code Generation Agent is tricked via prompt injection into executing arbitrary SQL, the database will accept the transaction because the parent container holds a valid SVID.
-
-#### The Architectural Solution:
-To achieve true end-to-end zero-trust:
-1. **Physical Process Isolation:** Run high-privilege subagents (like database execution engines) in separate containers or microVMs with dedicated SPIFFE IDs.
-2. **Cryptographic Delegation Claims:** If running inside a shared process, wrap tool calls in short-lived, signed session tokens that bind the **attested workload SVID** to the **verified human user's Keycloak JWT** and the **logical agent ID**.
+> **Continue the Series — Deep Dive in Article 02:**  
+> Because agent-to-agent authentication, kernel-level attestation, trust domains, and mutual TLS (mTLS) deserve a complete architectural walkthrough and hands-on lab of their own, we cover them in full detail in the next article:  
+> 👉 [**Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems**](../02-agent-identity-governance-spiffe-spire/README.md)
 
 ---
 
@@ -588,8 +529,8 @@ As the Replit and OpenAI incidents proved, you cannot prompt an LLM into safe be
 
 Production safety is achieved only when:
 * **Keycloak** verifies who the human is, binding their exact enterprise roles to a cryptographically signed token.
-* **SPIFFE/SPIRE** provides mutual zero-trust attestation between the microservices and AI workloads.
 * **Open Policy Agent (OPA)** mechanically prevents destructive actions from touching production data.
+* **SPIFFE/SPIRE** provides mutual zero-trust attestation between microservices and AI workloads — covered in full depth in [**Article 02: Agent Identity Governance with SPIFFE & SPIRE**](../02-agent-identity-governance-spiffe-spire/README.md).
 
 By replacing naive prompt instructions with rigorous identity governance, you can unleash the full power of agentic AI—while ensuring your production database remains standing tomorrow morning.
 
