@@ -2,6 +2,8 @@
 
 *Completing the Identity & Access Governance triad: solving the Confused Deputy problem, enforcing Maker-Checker Separation of Duties, capping autonomous agent permissions, catching orphaned JML access, and testing authorization models like code.*
 
+![Authorization Governance with OpenFGA](images/cover_authorization_governance_openfga.jpg)
+
 > **Series Context:** In [**Article 01**](../01-ai-and-identity-governance/README.md), we established **Human Identity Governance** with Keycloak. In [**Article 02**](../02-agent-identity-governance-spiffe-spire/README.md), we established cryptographic **Agent Workload Identity** with SPIFFE & SPIRE. Now that our system knows *who* the human is and *which* AI agent is calling, this article answers the final, decisive question: **what are they actually permitted to do?**
 
 ---

@@ -2,6 +2,8 @@
 
 *A deep-dive continuation of our AI Governance series: solving the multi-agent authentication problem, mastering SPIFFE Trust Domains and short-lived SVIDs, isolating logical agents into workloads, and stopping agent impersonation hands-on with LangGraph, Docker, and Mutual TLS.*
 
+![Agent Identity Governance with SPIFFE & SPIRE](images/cover_agent_identity_spiffe_spire.jpg)
+
 > **Series Context:** In [**Article 01: The Missing Guardrail in AI**](../01-ai-and-identity-governance/README.md), we established why natural language prompt rules fail as security boundaries and built **Human Identity Governance** using Keycloak and Open Policy Agent (OPA). In this article, we tackle the other half of the identity equation: **cryptographically verifying the AI agents and workloads themselves**.
 
 ---
