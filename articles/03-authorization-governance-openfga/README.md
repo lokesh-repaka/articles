@@ -392,7 +392,9 @@ With **Keycloak** (human identity), **SPIFFE/SPIRE** (agent workload identity), 
 
 Yet real enterprises also enforce broader **organizational, compliance, and operational policies** that go beyond user-to-resource relationships—such as restricting which models can process PII, blocking destructive tool payloads, enforcing regional data-residency rules, or requiring time-window and approval gates across every microservice.
 
-In **Article 04: Policy Governance with Open Policy Agent (OPA)**, we will dive deep into declarative **Policy-as-Code** using OPA and Rego—showing how OPA complements OpenFGA to govern *how* AI agents behave, not just *what* they can touch.
+In **Article 04**, we dive deep into declarative **Policy-as-Code** using Open Policy Agent (OPA), Rego, and Envoy Proxy—showing how OPA complements OpenFGA to govern *how* AI agents behave, not just *what* they can touch:
+
+👉 [**Article 04: Policy Governance with Open Policy Agent (OPA) & Envoy Proxy — Enforcing Deterministic Business Rules for AI Agents**](../04-policy-governance-opa/README.md)
 
 ---
 

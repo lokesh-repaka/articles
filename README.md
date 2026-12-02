@@ -18,7 +18,7 @@
 | **01** | [**The Missing Guardrail in AI: Why "Prompt Rules" Won't Save You and How Identity Governance Protects Production**](articles/01-ai-and-identity-governance/README.md) | AI Governance fundamentals, Replit DB drop & frontier model sandbox escape postmortems, Keycloak Human IAM, OPA policy gates, and a glimpse into SPIFFE/SPIRE. | [Companion Code](articles/01-ai-and-identity-governance/code/) | ✅ Published |
 | **02** | [**Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems**](articles/02-agent-identity-governance-spiffe-spire/README.md) | Multi-agent authentication problem, SPIFFE vs. SPIRE, Trust Domains, 7-step Node & Workload Attestation, Workload vs. Logical Agent identity, and hands-on LangGraph + Docker + mTLS lab. | [Hands-On Lab Repo](https://github.com/data-guru0/SPIFEE-SPIRE-Agent-Identity-Governance.git) | ✅ Published |
 | **03** | [**Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Humans and AI Agents**](articles/03-authorization-governance-openfga/README.md) | Solving NexaBank's 8 compliance findings, dual-identity (Keycloak + SPIRE → OpenFGA) checks, Maker-Checker SoD, conditional agent caps, orphaned JML cleanup, and policy CI/CD testing. | [Hands-On Lab Repo](https://github.com/data-guru0/OpenFGA-Auhtorization-Governance.git) | ✅ Published |
-| **04** | **Policy Governance with Open Policy Agent (OPA): Declarative Policy-as-Code for Enterprise AI Systems** | Writing deterministic Rego policies, separating authorization (OpenFGA) from broader policy governance (OPA), compliance rules, and policy testing. | Coming Next | 📝 Planned |
+| **04** | [**Policy Governance with Open Policy Agent (OPA) & Envoy Proxy: Enforcing Deterministic Business Rules for AI Agents**](articles/04-policy-governance-opa/README.md) | Policy vs. Authorization Governance, PDP (OPA) vs. PEP (Envoy `ext_authz`), modular Rego (`envoy_authz.rego`, `tools.rego`, `data.json`), missing-field trap, fail-closed vs. fail-open, and stopping an unapproved ₹75,000 transfer. | [Hands-On Lab Repo](https://github.com/data-guru0/OPA-and-Envoy-Proxy-Policy-Governance.git) | ✅ Published |
 
 ---
 
@@ -43,6 +43,13 @@
 * **Stopping the Confused Deputy:** Enforcing dual OpenFGA checks on **both** the Keycloak human identity and the SPIRE agent identity.
 * **Maker-Checker SoD & Conditional Agent Limits:** Encoding `reviewer but not preparer` exclusions and runtime transaction ceilings (`within_limit`) in `.fga` rules.
 * **Day-2 Operations:** Auditing with `list-users`/`list-objects`, catching orphaned JML access, emergency kill switches, immutable model rollbacks, and `fga model test`.
+
+### Article 04: Policy Governance with OPA & Envoy Proxy
+👉 **[Read Article 04 Here](articles/04-policy-governance-opa/README.md)**
+* **Authorized ≠ Compliant:** Why passing identity and authorization checks still requires Policy-as-Code for approval limits, risk scoring, and environment rules.
+* **PDP vs. PEP Architecture:** Decoupling policy evaluation (**OPA + Rego**) from network interception and enforcement (**Envoy Proxy `ext_authz`**) with a private zero-bypass backend network.
+* **Fail-Closed Discipline:** Avoiding the Rego missing-field trap (`not input.field`) and configuring Envoy `failure_mode_allow: false` so OPA outages never become silent allows.
+* **Hands-On Lab:** Stopping an unapproved ₹75,000 production transfer with structured `403` denial reasons and full OPA decision audit logs.
 
 ---
 
@@ -74,8 +81,10 @@ docker-compose up -d
     │   └── images/                            <-- 6 custom SPIFFE/SPIRE & mTLS diagrams
     ├── 03-authorization-governance-openfga/
     │   ├── README.md                          <-- Article 03: Fine-grained ReBAC with OpenFGA
-    │   └── images/                            <-- 5 custom OpenFGA & JML lifecycle diagrams
-    └── 04-policy-governance-opa/              <-- Upcoming: Policy-as-Code with Open Policy Agent (OPA)
+    │   └── images/                            <-- Editorial cover + 5 OpenFGA & JML diagrams
+    └── 04-policy-governance-opa/
+        ├── README.md                          <-- Article 04: Policy-as-Code with OPA & Envoy
+        └── images/                            <-- Editorial cover + 4 OPA/Envoy PDP-PEP diagrams
 ```
 
 ---
