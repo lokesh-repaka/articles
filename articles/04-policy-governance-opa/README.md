@@ -404,6 +404,10 @@ With **Article 04**, our enterprise AI governance architecture is now complete a
 
 When an LLM proposes an action, it never gets the final say. **Keycloak** and **SPIRE** prove *who* is asking, **OpenFGA** verifies *access relationships*, **OPA** evaluates *policy compliance*, and **Envoy** enforces the verdict at the network boundary—turning autonomous AI agents into systems an enterprise can actually trust in production.
 
+> **Continue the Series — Article 05:**  
+> Now that identity, authorization, and policy enforcement are locked down, how do we eliminate `.env` leaks, shared database passwords, and hardcoded API keys? Read the next article:  
+> 👉 [**Article 05: Secrets & Credentials Governance with HashiCorp Vault**](../05-secrets-governance-hashicorp-vault/README.md)
+
 ---
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, Open Policy Agent (CNCF), Envoy Proxy, and NexaBank reference implementations.*

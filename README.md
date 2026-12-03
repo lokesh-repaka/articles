@@ -6,6 +6,7 @@
 [![SPIFFE/SPIRE](https://img.shields.io/badge/Zero--Trust-SPIFFE%2FSPIRE-blueviolet.svg)](https://spiffe.io/)
 [![OpenFGA](https://img.shields.io/badge/ReBAC-OpenFGA-purple.svg)](https://openfga.dev/)
 [![Policy-as-Code](https://img.shields.io/badge/Policy--Engine-Open_Policy_Agent-green.svg)](https://www.openpolicyagent.org/)
+[![HashiCorp Vault](https://img.shields.io/badge/Secrets-HashiCorp_Vault-black.svg)](https://www.vaultproject.io/)
 
 > A curated, engineering-first repository of deep-dive architectural guides, real-world failure analyses, production blueprints, and hands-on implementations for securing and governing Autonomous AI Agents in enterprise environments.
 
@@ -19,6 +20,8 @@
 | **02** | [**Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems**](articles/02-agent-identity-governance-spiffe-spire/README.md) | Multi-agent authentication problem, SPIFFE vs. SPIRE, Trust Domains, 7-step Node & Workload Attestation, Workload vs. Logical Agent identity, and hands-on LangGraph + Docker + mTLS lab. | [Hands-On Lab Repo](https://github.com/data-guru0/SPIFEE-SPIRE-Agent-Identity-Governance.git) | ✅ Published |
 | **03** | [**Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Humans and AI Agents**](articles/03-authorization-governance-openfga/README.md) | Solving NexaBank's 8 compliance findings, dual-identity (Keycloak + SPIRE → OpenFGA) checks, Maker-Checker SoD, conditional agent caps, orphaned JML cleanup, and policy CI/CD testing. | [Hands-On Lab Repo](https://github.com/data-guru0/OpenFGA-Auhtorization-Governance.git) | ✅ Published |
 | **04** | [**Policy Governance with Open Policy Agent (OPA) & Envoy Proxy: Enforcing Deterministic Business Rules for AI Agents**](articles/04-policy-governance-opa/README.md) | Policy vs. Authorization Governance, PDP (OPA) vs. PEP (Envoy `ext_authz`), modular Rego (`envoy_authz.rego`, `tools.rego`, `data.json`), missing-field trap, fail-closed vs. fail-open, and stopping an unapproved ₹75,000 transfer. | [Hands-On Lab Repo](https://github.com/data-guru0/OPA-and-Envoy-Proxy-Policy-Governance.git) | ✅ Published |
+| **05** | [**Secrets & Credentials Governance with HashiCorp Vault: Zero Hardcoded Secrets, Dynamic DB Leases, and Transit Encryption for AI Agents**](articles/05-secrets-governance-hashicorp-vault/README.md) | Eliminating `.env` leaks, Vault architecture & Shamir Seal/Unseal, AppRole machine auth, least-privilege HCL policies, dynamic PostgreSQL users, Transit Encryption-as-a-Service, Vault Agent rotation, and 3-level revocation. | [Hands-On Lab Repo](https://github.com/data-guru0/Hashicorp-Vault---Secrets-Credentials-Governance.git) | ✅ Published |
+| **06** | **Data Governance with OpenMetadata: Cataloging, Lineage, PII Classification & Quality for AI Pipelines** | Unified metadata catalog, automated PII tagging, end-to-end lineage tracking, data quality assertions, and dataset ownership for enterprise AI. | Coming Next | 📝 Planned |
 
 ---
 
@@ -51,6 +54,13 @@
 * **Fail-Closed Discipline:** Avoiding the Rego missing-field trap (`not input.field`) and configuring Envoy `failure_mode_allow: false` so OPA outages never become silent allows.
 * **Hands-On Lab:** Stopping an unapproved ₹75,000 production transfer with structured `403` denial reasons and full OPA decision audit logs.
 
+### Article 05: Secrets & Credentials Governance with HashiCorp Vault
+👉 **[Read Article 05 Here](articles/05-secrets-governance-hashicorp-vault/README.md)**
+* **Zero Hardcoded Secrets:** Moving LLM API keys, partner tokens, and DB passwords out of `.env` files into Vault's encrypted Cryptographic Barrier & Shamir Seal/Unseal model.
+* **AppRole & Least-Privilege HCL:** Same Python code for Research & Payment agents, strictly separated by path-based ACLs—plus a metadata-only Auditor policy (`kv/metadata/*`).
+* **Dynamic PostgreSQL Leases & Transit EaaS:** Short-lived auto-dropped DB users (`2m` TTL) and AES-256-GCM PII encryption where keys never leave Vault.
+* **Day-2 Rotation & Revocation:** Zero-downtime secret rotation via **Vault Agent** sidecar and 3-tier incident revocation (Policy → Token → Secret ID).
+
 ---
 
 ## 🛠️ Companion Hands-On Labs
@@ -82,9 +92,13 @@ docker-compose up -d
     ├── 03-authorization-governance-openfga/
     │   ├── README.md                          <-- Article 03: Fine-grained ReBAC with OpenFGA
     │   └── images/                            <-- Editorial cover + 5 OpenFGA & JML diagrams
-    └── 04-policy-governance-opa/
-        ├── README.md                          <-- Article 04: Policy-as-Code with OPA & Envoy
-        └── images/                            <-- Editorial cover + 4 OPA/Envoy PDP-PEP diagrams
+    ├── 04-policy-governance-opa/
+    │   ├── README.md                          <-- Article 04: Policy-as-Code with OPA & Envoy
+    │   └── images/                            <-- Editorial cover + 4 OPA/Envoy PDP-PEP diagrams
+    ├── 05-secrets-governance-hashicorp-vault/
+    │   ├── README.md                          <-- Article 05: Secrets Governance with HashiCorp Vault
+    │   └── images/                            <-- Editorial cover + 4 Vault & Transit diagrams
+    └── 06-data-governance-openmetadata/       <-- Upcoming: Data Governance with OpenMetadata
 ```
 
 ---
