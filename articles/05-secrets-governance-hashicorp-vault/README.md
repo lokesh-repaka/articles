@@ -265,7 +265,9 @@ We now control **who the human is (Keycloak)**, **which AI agent is calling (SPI
 
 Yet AI agents are only as trustworthy as the **data** they read, summarize, and act upon. Where did a table come from? Which columns contain PII? Who owns a dataset, and is its quality verified before an AI pipeline consumes it?
 
-In **Article 06: Data Governance with OpenMetadata**, we will explore unified data cataloging, automated PII classification, end-to-end data lineage, data quality testing, and ownership governance for enterprise AI pipelines.
+In **Article 06**, we explore unified data cataloging, automated PII classification, end-to-end data lineage, data quality testing, and ownership governance for enterprise AI pipelines:
+
+👉 [**Article 06: Data Governance for AI with OpenMetadata — Cataloging, PII Classification, Data Quality, Lineage, and Data Products**](../06-data-governance-openmetadata/README.md)
 
 ---
 

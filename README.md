@@ -7,6 +7,7 @@
 [![OpenFGA](https://img.shields.io/badge/ReBAC-OpenFGA-purple.svg)](https://openfga.dev/)
 [![Policy-as-Code](https://img.shields.io/badge/Policy--Engine-Open_Policy_Agent-green.svg)](https://www.openpolicyagent.org/)
 [![HashiCorp Vault](https://img.shields.io/badge/Secrets-HashiCorp_Vault-black.svg)](https://www.vaultproject.io/)
+[![OpenMetadata](https://img.shields.io/badge/Data_Governance-OpenMetadata-orange.svg)](https://open-metadata.org/)
 
 > A curated, engineering-first repository of deep-dive architectural guides, real-world failure analyses, production blueprints, and hands-on implementations for securing and governing Autonomous AI Agents in enterprise environments.
 
@@ -21,7 +22,7 @@
 | **03** | [**Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Humans and AI Agents**](articles/03-authorization-governance-openfga/README.md) | Solving NexaBank's 8 compliance findings, dual-identity (Keycloak + SPIRE → OpenFGA) checks, Maker-Checker SoD, conditional agent caps, orphaned JML cleanup, and policy CI/CD testing. | [Hands-On Lab Repo](https://github.com/data-guru0/OpenFGA-Auhtorization-Governance.git) | ✅ Published |
 | **04** | [**Policy Governance with Open Policy Agent (OPA) & Envoy Proxy: Enforcing Deterministic Business Rules for AI Agents**](articles/04-policy-governance-opa/README.md) | Policy vs. Authorization Governance, PDP (OPA) vs. PEP (Envoy `ext_authz`), modular Rego (`envoy_authz.rego`, `tools.rego`, `data.json`), missing-field trap, fail-closed vs. fail-open, and stopping an unapproved ₹75,000 transfer. | [Hands-On Lab Repo](https://github.com/data-guru0/OPA-and-Envoy-Proxy-Policy-Governance.git) | ✅ Published |
 | **05** | [**Secrets & Credentials Governance with HashiCorp Vault: Zero Hardcoded Secrets, Dynamic DB Leases, and Transit Encryption for AI Agents**](articles/05-secrets-governance-hashicorp-vault/README.md) | Eliminating `.env` leaks, Vault architecture & Shamir Seal/Unseal, AppRole machine auth, least-privilege HCL policies, dynamic PostgreSQL users, Transit Encryption-as-a-Service, Vault Agent rotation, and 3-level revocation. | [Hands-On Lab Repo](https://github.com/data-guru0/Hashicorp-Vault---Secrets-Credentials-Governance.git) | ✅ Published |
-| **06** | **Data Governance with OpenMetadata: Cataloging, Lineage, PII Classification & Quality for AI Pipelines** | Unified metadata catalog, automated PII tagging, end-to-end lineage tracking, data quality assertions, and dataset ownership for enterprise AI. | Coming Next | 📝 Planned |
+| **06** | [**Data Governance for AI with OpenMetadata: Cataloging, PII Classification, Data Quality, Lineage, and Data Products**](articles/06-data-governance-openmetadata/README.md) | Connecting databases (90+ connectors), 5 ingestion agents, Catalog vs. Discovery & FQN, Glossaries vs. Descriptions, Tags + OPA, Auto-PII, Profiling & Quality Incidents, Lineage, Data Domains/Products & Collaboration. | [Hands-On Lab Repo](https://github.com/data-guru0/OpenMetadata-for-Data-Governance) | ✅ Published |
 
 ---
 
@@ -61,6 +62,13 @@
 * **Dynamic PostgreSQL Leases & Transit EaaS:** Short-lived auto-dropped DB users (`2m` TTL) and AES-256-GCM PII encryption where keys never leave Vault.
 * **Day-2 Rotation & Revocation:** Zero-downtime secret rotation via **Vault Agent** sidecar and 3-tier incident revocation (Policy → Token → Secret ID).
 
+### Article 06: Data Governance for AI with OpenMetadata
+👉 **[Read Article 06 Here](articles/06-data-governance-openmetadata/README.md)**
+* **Unified Catalog & 5 Ingestion Agents:** Connecting 90+ sources (PostgreSQL, Snowflake, MySQL) with automated Metadata, Usage, Lineage, Profiler, and Auto-Classification agents.
+* **Glossaries, Tiers & OPA Policy Context:** Combining asset descriptions with approved Business Glossaries and feeding `Tier 1–5` / `PII` tags into OPA access policies.
+* **Data Quality, Profiling & Lineage:** Detecting missing emails and negative transactions automatically, opening assignable Incidents, and tracing `stg_* → risk_score → fraud_training_features`.
+* **Domains, Data Products & Collaboration:** Curating Consumer-Aligned Data Products, pairing UI policies with true database security, and scheduling recurring governance workflows.
+
 ---
 
 ## 🛠️ Companion Hands-On Labs
@@ -98,7 +106,9 @@ docker-compose up -d
     ├── 05-secrets-governance-hashicorp-vault/
     │   ├── README.md                          <-- Article 05: Secrets Governance with HashiCorp Vault
     │   └── images/                            <-- Editorial cover + 4 Vault & Transit diagrams
-    └── 06-data-governance-openmetadata/       <-- Upcoming: Data Governance with OpenMetadata
+    └── 06-data-governance-openmetadata/
+        ├── README.md                          <-- Article 06: Data Governance with OpenMetadata
+        └── images/                            <-- 1:1 Hand-drawn whiteboard cover & 3 cheat sheets
 ```
 
 ---
