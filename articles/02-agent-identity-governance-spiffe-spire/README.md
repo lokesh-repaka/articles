@@ -1,10 +1,13 @@
 # Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems
 
-*A deep-dive continuation of our AI Governance series: solving the multi-agent authentication problem, mastering SPIFFE Trust Domains and short-lived SVIDs, isolating logical agents into workloads, and stopping agent impersonation hands-on with LangGraph, Docker, and Mutual TLS.*
+*Part 2 of the Enterprise AI Governance Series: solving the multi-agent authentication problem, mastering SPIFFE Trust Domains and short-lived SVIDs, isolating logical agents into workloads, and stopping agent impersonation hands-on with LangGraph, Docker, and Mutual TLS.*
 
 ![Agent Identity Governance with SPIFFE & SPIRE](images/cover_agent_identity_spiffe_spire.jpg)
 
-> **Series Context:** In [**Article 01: The Missing Guardrail in AI**](../01-ai-and-identity-governance/README.md), we established why natural language prompt rules fail as security boundaries and built **Human Identity Governance** using Keycloak and Open Policy Agent (OPA). In this article, we tackle the other half of the identity equation: **cryptographically verifying the AI agents and workloads themselves**.
+> **📚 Enterprise AI Governance Series (Part 2 of 6):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · **02. Agent Identity (SPIFFE/SPIRE)** *(You are here)* · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
+>
+> **Series Context:** In [**Part 1**](../01-ai-and-identity-governance/README.md), we established why natural language prompt rules fail as security boundaries and built **Human Identity Governance** with Keycloak. Now we tackle the other half of the identity equation: **cryptographically verifying the AI agents and workloads themselves**.
 
 ---
 
@@ -206,7 +209,7 @@ You only need two things to run this entire lab locally:
 1. **Docker Desktop** (running locally to orchestrate the agent containers and SPIRE components).
 2. **A free Groq API key** placed in a `.env` file (`GROQ_API_KEY=...`) so the API key is never hardcoded into source code.
 
-> **Important Distinction:** The Groq API key powers the LLM reasoning inside the LangGraph agents (`orchestrator` and `research-agent`). It has **nothing** to do with workload identity—SPIFFE and SPIRE exclusively handle identity, attestation, and mutual TLS between the containers.
+> **Important Distinction (and How Part 5 Eliminates `.env` Completely):** The Groq API key powers LLM reasoning inside the LangGraph agents (`orchestrator` and `research-agent`), whereas SPIFFE and SPIRE exclusively handle **workload identity and mTLS** between internal services. Keeping `GROQ_API_KEY` in a local `.env` file is convenient for this Part 2 classroom lab—in [**Part 5 (HashiCorp Vault)**](../05-secrets-governance-hashicorp-vault/README.md), we eliminate `.env` API keys altogether so agents fetch every external secret dynamically from Vault using their verified identity!
 
 #### One Container Image, Four Distinct Workloads
 
@@ -472,8 +475,13 @@ By adopting **SPIFFE and SPIRE** for Agent Identity Governance, you establish a 
 * **Isolating agents into dedicated workloads** ensures downstream APIs and audit logs know *exactly* which agent acted.
 * **Mutual TLS (mTLS)** guarantees that neither spoofed agents nor rogue services can impersonate trusted components.
 
-With **Human Identity (Keycloak)** and **Agent Identity (SPIFFE/SPIRE)** cryptographically established, we are ready for the final pillar of access governance: **Fine-Grained Authorization with OpenFGA**.
+With **Human Identity (Keycloak)** and **Agent Identity (SPIFFE/SPIRE)** cryptographically established, every downstream governance layer in this series now has an unforgeable identity foundation:
+* [**Part 3 (OpenFGA)**](../03-authorization-governance-openfga/README.md) binds `user:<human>` + `agent:<spiffe-workload>` to specific cases and documents.
+* [**Part 4 (OPA + Envoy)**](../04-policy-governance-opa/README.md) maps each attested agent identity into a central AI Agent Inventory with tool allowlists and risk rules.
+* [**Part 5 (HashiCorp Vault)**](../05-secrets-governance-hashicorp-vault/README.md) issues each agent its own least-privilege API keys and 2-minute PostgreSQL leases.
 
 ---
+
+[**← Previous: Part 1 — Human Identity Governance (Keycloak)**](../01-ai-and-identity-governance/README.md) · [**🏠 Series Index**](../../README.md) · [**Next: Part 3 — Authorization Governance (OpenFGA) →**](../03-authorization-governance-openfga/README.md)
 
 *Written by Lokesh Repaka. Built with insights from enterprise AI governance architectures, SPIFFE/SPIRE zero-trust workload identity, and LangGraph multi-agent systems.*

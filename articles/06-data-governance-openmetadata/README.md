@@ -1,10 +1,13 @@
 # Data Governance for AI with OpenMetadata: Cataloging, PII Classification, Data Quality, Lineage, and Data Products
 
-*Turning scattered, untrusted databases into a searchable, classified, quality-tested, lineage-tracked foundation for enterprise AI pipelines—with a hands-on NexaBank walkthrough across Customer, Transaction, and Analytics databases.*
+*Part 6 of the Enterprise AI Governance Series: turning scattered, untrusted databases into a searchable, classified, quality-tested, lineage-tracked foundation for enterprise AI pipelines—with a hands-on NexaBank walkthrough across Customer, Transaction, and Analytics databases.*
 
 ![Data Governance for AI with OpenMetadata](images/cover_data_governance_openmetadata.jpg)
 
-> **Series Context:** Across Articles [**01**](../01-ai-and-identity-governance/README.md)–[**05**](../05-secrets-governance-hashicorp-vault/README.md), we secured **human identity (Keycloak)**, **agent workload identity (SPIFFE/SPIRE)**, **fine-grained authorization (OpenFGA)**, **policy enforcement (OPA + Envoy)**, and **secrets governance (HashiCorp Vault)**. Yet even the best-secured AI agent will fail—or leak PII—if it consumes undocumented, unverified, or corrupted data. In **Article 06**, we govern the **data layer itself** using **OpenMetadata**.
+> **📚 Enterprise AI Governance Series (Part 6 of 6 — Series Finale):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · **06. Data Governance (OpenMetadata)** *(You are here)*
+>
+> **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**05**](../05-secrets-governance-hashicorp-vault/README.md), we secured **human identity (Keycloak)**, **agent workload identity (SPIFFE/SPIRE)**, **fine-grained authorization (OpenFGA)**, **policy enforcement (OPA + Envoy)**, and **secrets governance (HashiCorp Vault)**. Yet even the best-secured AI agent will hallucinate, misclassify risk, or leak PII if it consumes undocumented, unverified, or corrupted tables. In **Part 6**, we complete our 6-layer architecture by governing the **data foundation itself** using **OpenMetadata**.
 
 ---
 
@@ -29,6 +32,7 @@
 6. [Hands-On Lab: Governing NexaBank's Three Databases with OpenMetadata](#6-hands-on-lab-governing-nexabanks-three-databases-with-openmetadata)
 7. [Production Data Governance Checklist for AI Systems](#7-production-data-governance-checklist-for-ai-systems)
 8. [Conclusion: The Complete 6-Layer Enterprise AI Governance Stack](#8-conclusion-the-complete-6-layer-enterprise-ai-governance-stack)
+   - [Putting It All Together: Life of a Single Governed AI Request](#putting-it-all-together-life-of-a-single-governed-ai-request)
 
 ---
 
@@ -222,19 +226,32 @@ Once migrations complete, open:
 
 ## 8. Conclusion: The Complete 6-Layer Enterprise AI Governance Stack
 
-With **Article 06**, we have built a complete, end-to-end blueprint for **Enterprise AI Governance**:
+With **Part 6**, we have completed an end-to-end, defense-in-depth blueprint for **Enterprise AI Governance** across NexaBank:
 
 | Layer | Technology | Core Governance Question Answered |
 | :--- | :--- | :--- |
-| **1. Human Identity** | **Keycloak** | *Who is the human user, and what corporate groups/roles do they hold?* |
-| **2. Agent Identity** | **SPIFFE / SPIRE** | *Which containerized AI agent is cryptographically calling this service?* |
-| **3. Authorization** | **OpenFGA (ReBAC)** | *Are BOTH this human and this agent permitted to touch this specific resource?* |
-| **4. Policy Governance** | **OPA + Envoy Proxy** | *Does this specific tool call obey business limits, risk thresholds, and approval rules?* |
-| **5. Secrets Governance** | **HashiCorp Vault** | *How are API keys, dynamic DB leases, and PII encryption keys securely issued & rotated?* |
-| **6. Data Governance** | **OpenMetadata** | *Where did this data come from, who owns it, is it PII-classified, and is its quality trustworthy for AI?* |
+| **1. Human Identity** ([Part 1](../01-ai-and-identity-governance/README.md)) | **Keycloak** | *Who is the human user, and what corporate groups/roles do they hold?* |
+| **2. Agent Identity** ([Part 2](../02-agent-identity-governance-spiffe-spire/README.md)) | **SPIFFE / SPIRE** | *Which containerized AI agent is cryptographically calling this service?* |
+| **3. Authorization** ([Part 3](../03-authorization-governance-openfga/README.md)) | **OpenFGA (ReBAC)** | *Are BOTH this human and this agent permitted to touch this specific resource?* |
+| **4. Policy Governance** ([Part 4](../04-policy-governance-opa/README.md)) | **OPA + Envoy Proxy** | *Does this specific tool call obey business limits, risk thresholds, and approval rules?* |
+| **5. Secrets Governance** ([Part 5](../05-secrets-governance-hashicorp-vault/README.md)) | **HashiCorp Vault** | *How are API keys, dynamic DB leases, and PII encryption keys securely issued & rotated?* |
+| **6. Data Governance** *(This Article)* | **OpenMetadata** | *Where did this data come from, who owns it, is it PII-classified, and is its quality trustworthy for AI?* |
 
-When all six layers work together, autonomous AI agents stop being fragile prototypes held together by prompt instructions—and become auditable, compliant, production-grade enterprise systems.
+### Putting It All Together: Life of a Single Governed AI Request
+
+To see how tightly these six open-source pillars interlock, trace what happens when **Anita Rao** asks NexaBank's AI Copilot to investigate a flagged account and execute an approved vendor transfer:
+
+1. **Trusted Data Foundation ([OpenMetadata — Part 6](README.md)):** Before any agent runs, OpenMetadata has already cataloged `customers_db`, `transactions_db`, and `analytics_db`, verified positive transaction quality assertions, traced lineage into `marts.risk_score`, and tagged `customers.national_id` and beneficiary accounts as `PII` / `Tier 1`.
+2. **Human Authentication ([Keycloak — Part 1](../01-ai-and-identity-governance/README.md)):** Anita signs in via OIDC; Keycloak issues a short-lived JWT proving she holds `payments_officer` in the `payments` department.
+3. **Agent Workload Attestation ([SPIFFE & SPIRE — Part 2](../02-agent-identity-governance-spiffe-spire/README.md)):** When the orchestrator routes the task to `payment-agent`, SPIRE attests the container at the kernel level and issues a short-lived X.509/JWT-SVID (`spiffe://nexabank.internal/agent/payment`) for mTLS—blocking any rogue `fake-agent` impersonation.
+4. **Dual Relationship Check ([OpenFGA — Part 3](../03-authorization-governance-openfga/README.md)):** OpenFGA verifies *both* `user:anita` and `agent:payment` hold active relationship paths to the target customer case and `tool:transfer_money` (preventing Confused Deputy escalation and enforcing Maker-Checker Separation of Duties).
+5. **Zero-Bypass Policy Enforcement ([Envoy + OPA — Part 4](../04-policy-governance-opa/README.md)):** Envoy pauses the outgoing tool call on its egress listener and queries OPA over gRPC. OPA evaluates `tools.rego` against its AI Agent Inventory, OpenMetadata `PII`/`Tier 1` asset tags, risk score, environment, and manager-approval state—failing closed (`403`) on any violation.
+6. **Just-in-Time Credentials & PII Encryption ([HashiCorp Vault — Part 5](../05-secrets-governance-hashicorp-vault/README.md)):** Once approved, `payment-agent` uses its Vault token to fetch the LLM/core-banking credentials, leases a 5-minute dynamic PostgreSQL role (`v-approle-payments-...`), and encrypts beneficiary account `NXB-00099999` through `transit/encrypt/nexabank-pii` (`vault:v1:...`) so raw PII and encryption keys never touch application storage.
+
+When all six layers work together, autonomous AI agents stop being fragile prototypes held together by prompt instructions and `.env` files—and become auditable, compliant, production-grade enterprise systems.
 
 ---
+
+[**← Previous: Part 5 — Secrets Governance (HashiCorp Vault)**](../05-secrets-governance-hashicorp-vault/README.md) · [**🏠 Series Index**](../../README.md)
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, OpenMetadata, and NexaBank reference implementations.*

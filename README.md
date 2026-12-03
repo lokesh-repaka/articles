@@ -26,6 +26,30 @@
 
 ---
 
+## 🏗️ How the 6 Governance Layers Connect (NexaBank Reference Architecture)
+
+Every article in this series builds on a shared enterprise banking scenario (**NexaBank**), showing how six CNCF / open-source pillars interlock to govern a single autonomous AI request from prompt to database commit:
+
+```mermaid
+flowchart TD
+    Human["01. Human User - Keycloak OIDC JWT (Roles, Groups, JML)"] --> Agent["02. AI Workload - SPIFFE and SPIRE Attestation (Short-Lived SVID + mTLS)"]
+    Agent --> ReBAC["03. Fine-Grained Authorization - OpenFGA ReBAC (Dual Check + Maker-Checker SoD)"]
+    ReBAC --> PEP["04. Policy Gate - Envoy PEP + OPA Rego PDP (Fail-Closed Thresholds and Risk Rules)"]
+    Meta["06. Data Governance - OpenMetadata (Catalog, Quality Gates, Lineage, PII and Tier Tags)"] -. "Feeds PII and Tier 1 tags" .-> PEP
+    PEP --> Vault["05. Secrets and Crypto - HashiCorp Vault (AppRole/JWT Auth, Dynamic DB Leases, Transit PII EaaS)"]
+    Vault --> DB["Governed Enterprise Databases and Banking APIs"]
+    Meta -. "Catalogs, profiles, and tests" .-> DB
+```
+
+1. **[Part 1 — Human Identity (Keycloak)](articles/01-ai-and-identity-governance/README.md):** Proves *who the human user is* (`anita`, `rahul`), manages Joiner-Mover-Leaver (JML) lifecycles, and shows why natural-language system prompts fail without deterministic gates.
+2. **[Part 2 — Agent Identity (SPIFFE & SPIRE)](articles/02-agent-identity-governance-spiffe-spire/README.md):** Proves *which containerized AI workload is calling* (`spiffe://.../agent/payment` vs. `fake-agent`) via kernel-level attestation and Mutual TLS—eliminating spoofable agent names.
+3. **[Part 3 — Fine-Grained Authorization (OpenFGA)](articles/03-authorization-governance-openfga/README.md):** Replaces hardcoded allowlists with Relationship-Based Access Control (ReBAC), enforcing **dual human + agent checks** (stopping the Confused Deputy) and **Maker-Checker** Separation of Duties.
+4. **[Part 4 — Policy Governance (OPA + Envoy Proxy)](articles/04-policy-governance-opa/README.md):** Intercepts every outgoing tool call at an unbypassable Envoy PEP (`ext_authz`) and evaluates Rego business rules, environment scopes, risk scores, and ₹50,000 approval thresholds in fail-closed mode.
+5. **[Part 5 — Secrets Governance (HashiCorp Vault)](articles/05-secrets-governance-hashicorp-vault/README.md):** Eliminates `.env` API keys and static DB passwords across all agents—issuing 2-minute dynamic PostgreSQL roles, encrypting beneficiary accounts (`NXB-00099999`) via Transit EaaS, and rotating legacy tokens via Vault Agent.
+6. **[Part 6 — Data Governance (OpenMetadata)](articles/06-data-governance-openmetadata/README.md):** Governs the underlying databases that AI agents and fraud models consume—automating schema cataloging, PII classification (fed directly into **Part 4's OPA policies**), data quality incident alerts, and end-to-end lineage.
+
+---
+
 ## 🚀 Quick Navigation: Published Articles
 
 ### Article 01: The Missing Guardrail in AI & Identity Governance
@@ -73,13 +97,22 @@
 
 ## 🛠️ Companion Hands-On Labs
 
-Each article in this repository includes fully reproducible, production-style companion code under its respective `code/` directory.
+Every article is paired with a reproducible Docker Compose laboratory so you can test attacks, policy denials, dynamic leases, and lineage graphs locally:
 
-To run the Article 01 laboratory (Keycloak + PostgreSQL + OPA + FastAPI AI Backend):
+| Part | Lab Stack | Location |
+| :-: | :--- | :--- |
+| **01** | Keycloak 24 + OPA + PostgreSQL + FastAPI AI Assistant | Local: [`articles/01-ai-and-identity-governance/code/`](articles/01-ai-and-identity-governance/code/) |
+| **02** | SPIRE Server/Agent + LangGraph + Envoy/Python mTLS + `fake-agent` | [SPIFEE-SPIRE-Agent-Identity-Governance](https://github.com/data-guru0/SPIFEE-SPIRE-Agent-Identity-Governance.git) |
+| **03** | OpenFGA + NexaBank Fraud Ops Copilot + `fga model test` | [OpenFGA-Auhtorization-Governance](https://github.com/data-guru0/OpenFGA-Auhtorization-Governance.git) |
+| **04** | Envoy Proxy (`ext_authz`) + OPA (`tools.rego`) + Groq AI Assistant | [OPA-and-Envoy-Proxy-Policy-Governance](https://github.com/data-guru0/OPA-and-Envoy-Proxy-Policy-Governance.git) |
+| **05** | HashiCorp Vault (KV v2, Dynamic Postgres, Transit, Vault Agent) + LangGraph | [Hashicorp-Vault---Secrets-Credentials-Governance](https://github.com/data-guru0/Hashicorp-Vault---Secrets-Credentials-Governance.git) |
+| **06** | OpenMetadata 2.0.5 + Airflow + Elasticsearch + 3 Seeded NexaBank Postgres DBs | [OpenMetadata-for-Data-Governance](https://github.com/data-guru0/OpenMetadata-for-Data-Governance) |
+
+To spin up the **Part 1** laboratory directly from this repository:
 
 ```bash
 cd articles/01-ai-and-identity-governance/code
-docker-compose up -d
+docker compose up -d
 ```
 
 ---
@@ -87,27 +120,28 @@ docker-compose up -d
 ## 📂 Repository Organization
 
 ```text
-├── .gitignore                                 <-- Ignores *.excalidraw, logs, system files
-├── README.md                                  <-- Master series index & roadmap
+├── .gitignore                                 <-- Ignores *.excalidraw, local notes, logs, system files
+├── LICENSE                                    <-- MIT License
+├── README.md                                  <-- Master series index & 6-layer architecture overview
 └── articles/
     ├── 01-ai-and-identity-governance/
-    │   ├── README.md                          <-- Article 01: AI Governance, Keycloak IAM & OPA
-    │   ├── images/                            <-- Architectural diagrams
+    │   ├── README.md                          <-- Part 1: AI Governance, Keycloak IAM & OPA
+    │   ├── images/                            <-- Editorial cover + 4 architectural diagrams
     │   └── code/                              <-- Runnable Keycloak + OPA + FastAPI lab
     ├── 02-agent-identity-governance-spiffe-spire/
-    │   ├── README.md                          <-- Article 02: SPIFFE/SPIRE & mTLS for AI Agents
-    │   └── images/                            <-- 6 custom SPIFFE/SPIRE & mTLS diagrams
+    │   ├── README.md                          <-- Part 2: SPIFFE/SPIRE & mTLS for AI Agents
+    │   └── images/                            <-- Editorial cover + 6 SPIFFE/SPIRE & mTLS diagrams
     ├── 03-authorization-governance-openfga/
-    │   ├── README.md                          <-- Article 03: Fine-grained ReBAC with OpenFGA
+    │   ├── README.md                          <-- Part 3: Fine-grained ReBAC with OpenFGA
     │   └── images/                            <-- Editorial cover + 5 OpenFGA & JML diagrams
     ├── 04-policy-governance-opa/
-    │   ├── README.md                          <-- Article 04: Policy-as-Code with OPA & Envoy
+    │   ├── README.md                          <-- Part 4: Policy-as-Code with OPA & Envoy
     │   └── images/                            <-- Editorial cover + 4 OPA/Envoy PDP-PEP diagrams
     ├── 05-secrets-governance-hashicorp-vault/
-    │   ├── README.md                          <-- Article 05: Secrets Governance with HashiCorp Vault
+    │   ├── README.md                          <-- Part 5: Secrets Governance with HashiCorp Vault
     │   └── images/                            <-- Editorial cover + 4 Vault & Transit diagrams
     └── 06-data-governance-openmetadata/
-        ├── README.md                          <-- Article 06: Data Governance with OpenMetadata
+        ├── README.md                          <-- Part 6: Data Governance with OpenMetadata
         └── images/                            <-- 1:1 Hand-drawn whiteboard cover & 3 cheat sheets
 ```
 

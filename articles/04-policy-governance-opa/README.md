@@ -1,10 +1,13 @@
 # Policy Governance with Open Policy Agent (OPA) & Envoy Proxy: Enforcing Deterministic Business Rules for AI Agents
 
-*Completing the four-layer Enterprise AI Governance stack: decoupling policy decisions (OPA) from traffic enforcement (Envoy), encoding risk and approval thresholds in Rego, avoiding the missing-field trap, and stopping an unapproved ₹75,000 AI transfer before it ever reaches the bank API.*
+*Part 4 of the Enterprise AI Governance Series: decoupling policy decisions (OPA) from traffic enforcement (Envoy), encoding risk and approval thresholds in Rego, avoiding the missing-field trap, and stopping an unapproved ₹75,000 AI transfer before it ever reaches the bank API.*
 
 ![Policy Governance with OPA & Envoy Proxy](images/cover_policy_governance_opa_envoy.jpg)
 
-> **Series Context:** In [**Article 01**](../01-ai-and-identity-governance/README.md), we established **Human Identity Governance** with Keycloak. In [**Article 02**](../02-agent-identity-governance-spiffe-spire/README.md), we established cryptographic **Agent Workload Identity** with SPIFFE & SPIRE. In [**Article 03**](../03-authorization-governance-openfga/README.md), we implemented fine-grained **Authorization Governance** with OpenFGA. Now we add the fourth layer: **Policy Governance**—enforcing organizational, financial, risk, and operational rules on *how* AI agents behave at runtime.
+> **📚 Enterprise AI Governance Series (Part 4 of 6):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · **04. Policy Governance (OPA + Envoy)** *(You are here)* · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
+>
+> **Series Context:** In [**Part 1**](../01-ai-and-identity-governance/README.md), we established **Human Identity Governance** with Keycloak. In [**Part 2**](../02-agent-identity-governance-spiffe-spire/README.md), we established cryptographic **Agent Workload Identity** with SPIFFE & SPIRE. In [**Part 3**](../03-authorization-governance-openfga/README.md), we implemented fine-grained **Authorization Governance** with OpenFGA. Now in **Part 4**, we upgrade Part 1's in-app policy check into a zero-bypass **Envoy Proxy + OPA** architecture—enforcing organizational, financial, risk, and operational rules on *how* AI agents behave at runtime.
 
 ---
 
@@ -24,7 +27,7 @@
    - [Testing Outages: Fail-Closed vs. Fail-Open](#testing-outages-fail-closed-vs-fail-open)
 6. [End-to-End Walkthrough: Stopping an Unapproved ₹75,000 Transfer](#6-end-to-end-walkthrough-stopping-an-unapproved-75000-transfer)
 7. [Production Policy Governance Checklist](#7-production-policy-governance-checklist)
-8. [Conclusion: The Complete 4-Layer AI Governance Stack](#8-conclusion-the-complete-4-layer-ai-governance-stack)
+8. [Conclusion: Completing the Runtime Decision Plane & What's Next](#8-conclusion-completing-the-runtime-decision-plane--whats-next)
 
 ---
 
@@ -152,7 +155,7 @@ Follow along with the complete open-source implementation:
 
 ### Setup & Architecture
 
-Prerequisites: **Docker Desktop** and a free **Groq API key** (`GROQ_API_KEY` stored safely in `.env` — never committed to Git).
+Prerequisites: **Docker Desktop** and a free **Groq API key** (`GROQ_API_KEY` stored in `.env` for this local lab — never committed to Git; in [**Part 5**](../05-secrets-governance-hashicorp-vault/README.md), we replace `.env` files completely with **HashiCorp Vault**).
 
 ```bash
 git clone https://github.com/data-guru0/OPA-and-Envoy-Proxy-Policy-Governance.git
@@ -205,6 +208,8 @@ The repository preloads organizational data under `data.org`, acting as NexaBank
   }
 }
 ```
+
+> **Connecting to Part 6 (OpenMetadata):** Externalized OPA reference data isn't limited to roles and INR limits. In [**Part 6**](../06-data-governance-openmetadata/README.md), **OpenMetadata** automatically scans databases and tags sensitive columns (`PII`, `confidential`, `Tier 1`). Pushing those asset tags into OPA's `data` store lets your Rego rules automatically block unapproved AI agents from querying `PII`-tagged tables without touching application code.
 
 ---
 
@@ -391,23 +396,28 @@ Putting every component together, here is the exact lifecycle when Anita Rao ask
 
 ---
 
-## 8. Conclusion: The Complete 4-Layer AI Governance Stack
+## 8. Conclusion: Completing the Runtime Decision Plane & What's Next
 
-With **Article 04**, our enterprise AI governance architecture is now complete across all four deterministic layers:
+With **Part 4**, our runtime identity, access, and policy decision plane is locked down across four deterministic layers:
 
 | Layer | Technology | Core Question Answered |
 | :--- | :--- | :--- |
-| **1. Human Identity** | **Keycloak** | *Who is the human user, and what corporate groups/roles do they hold?* |
-| **2. Agent Workload Identity** | **SPIFFE / SPIRE** | *Which containerized AI agent is cryptographically calling this service?* |
-| **3. Fine-Grained Authorization** | **OpenFGA (ReBAC)** | *Are BOTH this human and this agent permitted to touch this specific case/document?* |
-| **4. Policy Governance** | **OPA (PDP) + Envoy (PEP)** | *Does this specific tool call—with these arguments, risk score, and environment—obey organizational business rules?* |
+| **1. Human Identity** ([Part 1](../01-ai-and-identity-governance/README.md)) | **Keycloak** | *Who is the human user, and what corporate groups/roles do they hold?* |
+| **2. Agent Workload Identity** ([Part 2](../02-agent-identity-governance-spiffe-spire/README.md)) | **SPIFFE / SPIRE** | *Which containerized AI agent is cryptographically calling this service?* |
+| **3. Fine-Grained Authorization** ([Part 3](../03-authorization-governance-openfga/README.md)) | **OpenFGA (ReBAC)** | *Are BOTH this human and this agent permitted to touch this specific case/document?* |
+| **4. Policy Governance** *(This Article)* | **OPA (PDP) + Envoy (PEP)** | *Does this specific tool call—with these arguments, risk score, and environment—obey organizational business rules?* |
 
-When an LLM proposes an action, it never gets the final say. **Keycloak** and **SPIRE** prove *who* is asking, **OpenFGA** verifies *access relationships*, **OPA** evaluates *policy compliance*, and **Envoy** enforces the verdict at the network boundary—turning autonomous AI agents into systems an enterprise can actually trust in production.
+When an LLM proposes an action, it never gets the final say. **Keycloak** and **SPIRE** prove *who* is asking, **OpenFGA** verifies *access relationships*, **OPA** evaluates *policy compliance*, and **Envoy** enforces the verdict at the network boundary.
 
-> **Continue the Series — Article 05:**  
-> Now that identity, authorization, and policy enforcement are locked down, how do we eliminate `.env` leaks, shared database passwords, and hardcoded API keys? Read the next article:  
-> 👉 [**Article 05: Secrets & Credentials Governance with HashiCorp Vault**](../05-secrets-governance-hashicorp-vault/README.md)
+Yet two critical questions remain before NexaBank goes live in production:
+1. **Secrets & Encryption ([Part 5 — HashiCorp Vault](../05-secrets-governance-hashicorp-vault/README.md)):** Once Anita Rao obtains manager approval for her ₹75,000 transfer to `NXB-00099999`, how does `payment-agent` obtain short-lived database credentials (without `.env` files), and how is beneficiary account `NXB-00099999` encrypted before hitting PostgreSQL?
+2. **Data Trust & Classification ([Part 6 — OpenMetadata](../06-data-governance-openmetadata/README.md)):** How do we catalog NexaBank's databases, automatically flag PII columns to feed OPA, catch corrupted negative transactions, and trace end-to-end lineage into AI models?
+
+> **Continue the Series — Part 5:**  
+> 👉 [**Secrets & Credentials Governance with HashiCorp Vault: Zero Hardcoded Secrets, Dynamic DB Leases, and Transit Encryption for AI Agents**](../05-secrets-governance-hashicorp-vault/README.md)
 
 ---
+
+[**← Previous: Part 3 — Authorization Governance (OpenFGA)**](../03-authorization-governance-openfga/README.md) · [**🏠 Series Index**](../../README.md) · [**Next: Part 5 — Secrets Governance (HashiCorp Vault) →**](../05-secrets-governance-hashicorp-vault/README.md)
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, Open Policy Agent (CNCF), Envoy Proxy, and NexaBank reference implementations.*

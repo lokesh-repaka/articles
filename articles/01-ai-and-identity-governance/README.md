@@ -1,6 +1,9 @@
 # The Missing Guardrail in AI: Why "Prompt Rules" Won't Save You and How Identity Governance Protects Production
 
-*A comprehensive technical guide to AI Governance, real-world agent disasters, Human IAM with Keycloak, deterministic policy enforcement with OPA, and a preview of Workload Identity with SPIFFE/SPIRE.*
+*Part 1 of the Enterprise AI Governance Series: real-world agent postmortems, Identity Governance & Administration (IGA) fundamentals, Human IAM with Keycloak, and deterministic policy gates.*
+
+> **📚 Enterprise AI Governance Series (Part 1 of 6):**  
+> **01. Human Identity (Keycloak)** *(You are here)* · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
 
 ---
 
@@ -20,12 +23,12 @@
    - [RBAC Deep Dive: Realm Roles vs. Client Roles](#rbac-deep-dive-realm-roles-vs-client-roles)
 6. [Beyond Humans: A Glimpse into Agent & Workload Identity (SPIFFE/SPIRE)](#6-beyond-humans-a-glimpse-into-agent--workload-identity-spiffespire)
 7. [Hands-On Implementation: Building the Governed AI Assistant](#7-hands-on-implementation-building-the-governed-ai-assistant)
-   - [Architecture Blueprint](#architecture-blueprint)
    - [1. Infrastructure Setup (`docker-compose.yml`)](#1-infrastructure-setup-docker-composeyml)
-   - [2. Deterministic Policy Gate (`policy.rego`)](#2-deterministic-policy-gate-policyrego)
+   - [2. Deterministic Policy Gate (`policies/governance.rego`)](#2-deterministic-policy-gate-policiesgovernancerego)
    - [3. Governed FastAPI Backend (`main.py`)](#3-governed-fastapi-backend-mainpy)
 8. [The Production AI Governance Checklist](#8-the-production-ai-governance-checklist)
-9. [Conclusion](#9-conclusion)
+9. [What's Next: Building the Complete 6-Layer Governance Stack](#9-whats-next-building-the-complete-6-layer-governance-stack)
+10. [Conclusion](#10-conclusion)
 
 ---
 
@@ -339,6 +342,11 @@ volumes:
   pgdata:
 ```
 
+> **Architectural Evolution Note (What We Harden Later in the Series):**  
+> Notice two deliberate simplifications in this Part 1 starter lab that we systematically eliminate in later articles:
+> 1. **Static Database Passwords (`SecretPostgresPassword123!`):** In [**Article 05 (HashiCorp Vault)**](../05-secrets-governance-hashicorp-vault/README.md), we remove hardcoded `.env` and Compose passwords completely, replacing them with 2-minute dynamic PostgreSQL leases.
+> 2. **In-App Policy Calls:** Here, `main.py` calls OPA directly over HTTP. In [**Article 04 (OPA + Envoy Proxy)**](../04-policy-governance-opa/README.md), we move policy enforcement out of application code into a zero-bypass **Envoy Proxy (`ext_authz`)** network boundary.
+
 ---
 
 ### 2. Deterministic Policy Gate (`policies/governance.rego`)
@@ -521,19 +529,30 @@ Before shipping an autonomous agent or AI-assisted feature to production, audit 
 
 ---
 
-## 9. Conclusion
+## 9. What's Next: Building the Complete 6-Layer Governance Stack
+
+Human IAM with Keycloak and basic SQL destruction lockouts are only **Layer 1** of enterprise AI governance. Across the remaining five parts of this series, we progressively harden every boundary around our banking AI agents (**NexaBank**):
+
+* 👉 [**Part 2 — Agent Identity Governance with SPIFFE & SPIRE:**](../02-agent-identity-governance-spiffe-spire/README.md) Cryptographically attesting containerized AI agents via OS kernel attributes and Mutual TLS (mTLS) so rogue agents can never impersonate trusted ones.
+* 👉 [**Part 3 — Authorization Governance with OpenFGA:**](../03-authorization-governance-openfga/README.md) Enforcing fine-grained Relationship-Based Access Control (ReBAC) across **both** the Keycloak human and the SPIRE agent to stop the Confused Deputy problem.
+* 👉 [**Part 4 — Policy Governance with OPA & Envoy Proxy:**](../04-policy-governance-opa/README.md) Decoupling business rules, risk scores, and ₹50,000 approval gates into Rego enforced at a zero-bypass Envoy network proxy.
+* 👉 [**Part 5 — Secrets Governance with HashiCorp Vault:**](../05-secrets-governance-hashicorp-vault/README.md) Eliminating `.env` API keys and static DB passwords with AppRole, dynamic PostgreSQL leases, and Transit PII encryption.
+* 👉 [**Part 6 — Data Governance with OpenMetadata:**](../06-data-governance-openmetadata/README.md) Cataloging databases, auto-classifying PII columns (to feed OPA!), testing data quality, and tracing end-to-end ML feature lineage.
+
+---
+
+## 10. Conclusion
 
 The transition from deterministic web apps to autonomous AI agents does not render traditional cybersecurity obsolete. On the contrary, it makes the fundamentals of **Identity Governance and Administration (IGA)** more vital than ever before.
 
-As the Replit and OpenAI incidents proved, you cannot prompt an LLM into safe behavior. When an unhandled error, an aggressive prompt injection, or a reward-loop hallucination strikes, text instructions crumble.
+As the Replit and frontier sandbox escape incidents proved, you cannot prompt an LLM into safe behavior. When an unhandled error, an aggressive prompt injection, or a reward-loop hallucination strikes, text instructions crumble.
 
-Production safety is achieved only when:
-* **Keycloak** verifies who the human is, binding their exact enterprise roles to a cryptographically signed token.
-* **Open Policy Agent (OPA)** mechanically prevents destructive actions from touching production data.
-* **SPIFFE/SPIRE** provides mutual zero-trust attestation between microservices and AI workloads — covered in full depth in [**Article 02: Agent Identity Governance with SPIFFE & SPIRE**](../02-agent-identity-governance-spiffe-spire/README.md).
+Production safety begins when **Keycloak** verifies who the human is, binding their exact enterprise roles to a cryptographically signed token, and deterministic policy gates mechanically block destructive operations before they ever reach production data.
 
 By replacing naive prompt instructions with rigorous identity governance, you can unleash the full power of agentic AI—while ensuring your production database remains standing tomorrow morning.
 
 ---
 
-*Written by Lokesh Repaka. Built with insights from enterprise AI governance architectures, Keycloak IAM, and SPIFFE/SPIRE zero-trust implementations.*
+[**🏠 Series Index**](../../README.md) · [**Next: Part 2 — Agent Identity Governance with SPIFFE & SPIRE →**](../02-agent-identity-governance-spiffe-spire/README.md)
+
+*Written by Lokesh Repaka. Built with insights from enterprise AI governance architectures, Keycloak IAM, and zero-trust security implementations.*

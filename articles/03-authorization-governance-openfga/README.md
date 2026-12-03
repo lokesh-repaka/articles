@@ -1,10 +1,13 @@
 # Authorization Governance with OpenFGA: Relationship-Based Access Control (ReBAC) for Humans and AI Agents
 
-*Completing the Identity & Access Governance triad: solving the Confused Deputy problem, enforcing Maker-Checker Separation of Duties, capping autonomous agent permissions, catching orphaned JML access, and testing authorization models like code.*
+*Part 3 of the Enterprise AI Governance Series: completing the Identity & Access triad—solving the Confused Deputy problem, enforcing Maker-Checker Separation of Duties, capping autonomous agent permissions, catching orphaned JML access, and testing authorization models like code.*
 
 ![Authorization Governance with OpenFGA](images/cover_authorization_governance_openfga.jpg)
 
-> **Series Context:** In [**Article 01**](../01-ai-and-identity-governance/README.md), we established **Human Identity Governance** with Keycloak. In [**Article 02**](../02-agent-identity-governance-spiffe-spire/README.md), we established cryptographic **Agent Workload Identity** with SPIFFE & SPIRE. Now that our system knows *who* the human is and *which* AI agent is calling, this article answers the final, decisive question: **what are they actually permitted to do?**
+> **📚 Enterprise AI Governance Series (Part 3 of 6):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · **03. Authorization (OpenFGA)** *(You are here)* · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
+>
+> **Series Context:** In [**Part 1**](../01-ai-and-identity-governance/README.md), we established **Human Identity** with Keycloak. In [**Part 2**](../02-agent-identity-governance-spiffe-spire/README.md), we established cryptographic **Agent Workload Identity** with SPIFFE & SPIRE—and ended with a hardcoded 1-line `ALLOWED_IDS` Python set that breaks down at enterprise scale. Here in **Part 3**, we replace hardcoded allowlists with **OpenFGA** to answer: **which specific resources are this human AND this AI agent actually permitted to touch?**
 
 ---
 
@@ -290,6 +293,9 @@ docker compose run --rm fga query check agent:payment can_execute tool:payment -
 
 Enable `AUTHZ_MODE=openfga`, `FGA_SYNC_KEYCLOAK_GROUPS=true`, and `FGA_ON_BEHALF_OF=true` in `.env`, then restart (`docker compose up -d`). When Neha now asks the Copilot to summarize `kyc-101`, OpenFGA checks **both** `agent:orchestrator` (`true`) and `user:neha` (`false`)—**blocking the Confused Deputy leak**. Even if a document contains a hidden **prompt injection** telling the Copilot to wire ₹5,000, OpenFGA's external authorization gate deterministically rejects the tool call regardless of what the LLM generates.
 
+> **When to Use OpenFGA Conditions vs. OPA Policies (Part 4):**  
+> OpenFGA's `condition within_limit` is ideal for **relationship-attached bounds** (*"this specific agent's grant on `tool:payment` is capped at ₹1,000"*). When decisions depend on **multi-signal business logic**—combining risk scores, new-beneficiary detection, deployment environment (`staging` vs. `production`), input payload validation, and network-level proxy enforcement—we pair OpenFGA with **Open Policy Agent (OPA) & Envoy Proxy** in [**Part 4**](../04-policy-governance-opa/README.md).
+
 ---
 
 ## 6. Day-2 Governance: Auditing, Orphaned Access, Kill Switches & Policy CI/CD
@@ -408,5 +414,7 @@ Identity without authorization tells you *who* broke the rules; authorization wi
 * **Audit queries, JML verification, kill switches, and `fga model test`** turned authorization from fragile `if/else` spaghetti into versioned, testable, production-grade governance.
 
 ---
+
+[**← Previous: Part 2 — Agent Identity Governance (SPIFFE/SPIRE)**](../02-agent-identity-governance-spiffe-spire/README.md) · [**🏠 Series Index**](../../README.md) · [**Next: Part 4 — Policy Governance (OPA + Envoy) →**](../04-policy-governance-opa/README.md)
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, OpenFGA (CNCF), Keycloak IAM, and SPIFFE/SPIRE zero-trust implementations.*

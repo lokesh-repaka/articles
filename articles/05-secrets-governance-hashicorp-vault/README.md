@@ -1,10 +1,13 @@
 # Secrets & Credentials Governance with HashiCorp Vault: Zero Hardcoded Secrets, Dynamic DB Leases, and Transit Encryption for AI Agents
 
-*Eliminating `.env` leaks and static shared passwords in autonomous AI systems: mastering Vault's Cryptographic Barrier, Shamir Seal/Unseal, AppRole machine auth, least-privilege HCL policies, dynamic PostgreSQL credentials, Transit Encryption-as-a-Service, and zero-code Vault Agent rotation.*
+*Part 5 of the Enterprise AI Governance Series: eliminating `.env` leaks and static shared passwords in autonomous AI systems—mastering Vault's Cryptographic Barrier, Shamir Seal/Unseal, AppRole machine auth, least-privilege HCL policies, dynamic PostgreSQL credentials, Transit Encryption-as-a-Service, and zero-code Vault Agent rotation.*
 
 ![Secrets & Credentials Governance with HashiCorp Vault](images/cover_secrets_governance_hashicorp_vault.jpg)
 
-> **Series Context:** Across Articles [**01**](../01-ai-and-identity-governance/README.md)–[**04**](../04-policy-governance-opa/README.md), we built human IAM (**Keycloak**), agent workload identity (**SPIFFE/SPIRE**), fine-grained authorization (**OpenFGA**), and business policy enforcement (**OPA + Envoy**). Yet every AI agent still needs real credentials to function—LLM API keys, partner API tokens, database logins, and encryption keys. In **Article 05**, we govern the secrets themselves using **HashiCorp Vault**.
+> **📚 Enterprise AI Governance Series (Part 5 of 6):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · **05. Secrets Governance (Vault)** *(You are here)* · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
+>
+> **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**04**](../04-policy-governance-opa/README.md), we built human IAM (**Keycloak**), agent workload identity (**SPIFFE/SPIRE**), fine-grained authorization (**OpenFGA**), and zero-bypass policy enforcement (**OPA + Envoy**). Yet in those earlier labs, containers still relied on static database passwords or `.env` `GROQ_API_KEY` files to bootstrap. Here in **Part 5**, we eliminate static `.env` secrets altogether—governing LLM keys, short-lived PostgreSQL leases, and PII encryption using **HashiCorp Vault**.
 
 ---
 
@@ -89,6 +92,8 @@ Storing a secret inside Vault does not grant any AI agent permission to read it.
 
 For autonomous AI agents running outside Kubernetes, **AppRole** is the standard machine authentication method. Each agent receives a **`role_id`** (identifying the role, like a username) and a time-limited **`secret_id`** (e.g., 24-hour TTL, like a password) delivered by a trusted orchestrator. The agent exchanges those for a short-lived Vault token bound strictly to its role's policies.
 
+> **Bridging Part 2 (SPIFFE/SPIRE) to Vault:** When your AI agents already carry cryptographic workload identities issued by **SPIRE** ([Part 2](../02-agent-identity-governance-spiffe-spire/README.md)) or Kubernetes Service Accounts, you can enable Vault's **JWT/OIDC or Kubernetes Auth Method** so each agent authenticates directly with its short-lived **SPIFFE JWT-SVID** (`spiffe://nexabank.internal/agent/payment`)—removing even the bootstrap `secret_id` delivery step!
+
 ### Path-Based ACL Policies & Default Deny
 
 Vault is **deny-by-default**: any path not explicitly granted in HCL returns `permission denied`. Notice how cleanly Vault separates duties across three distinct identities in NexaBank:
@@ -120,7 +125,7 @@ If a credential leaks, it dies automatically within minutes—and every database
 Teams frequently confuse Vault's two encryption layers:
 
 * **Cryptographic Barrier:** Automatically encrypts secrets stored **inside** Vault (like your Groq API key in `kv/`). It does *not* touch data stored in your external PostgreSQL database.
-* **Transit Secrets Engine (Encryption as a Service):** Encrypts and decrypts **external application data** (such as customer beneficiary account numbers stored in PostgreSQL) without storing the data in Vault. The Payment Agent sends plaintext (`NXB-00099999`) to `transit/encrypt/nexabank-pii` and receives versioned ciphertext (`vault:v1:...`). **The AES-256-GCM encryption key never leaves Vault**, and because the Payment Agent only has `encrypt` permission (never `decrypt`), even a compromised Payment Agent cannot decrypt historical ledger PII!
+* **Transit Secrets Engine (Encryption as a Service):** Encrypts and decrypts **external application data** (such as customer beneficiary account numbers stored in PostgreSQL) without storing the data in Vault. Once Anita Rao's transfer to beneficiary account `NXB-00099999` clears Envoy + OPA ([Part 4](../04-policy-governance-opa/README.md)), the Payment Agent sends plaintext `NXB-00099999` to `transit/encrypt/nexabank-pii` and writes only versioned ciphertext (`vault:v1:...`) to the ledger. **The AES-256-GCM encryption key never leaves Vault**, and because the Payment Agent only has `encrypt` permission (never `decrypt`), even a compromised Payment Agent cannot decrypt historical ledger PII!
 
 ---
 
@@ -281,5 +286,7 @@ Hardcoded `.env` files and shared database passwords turn every prompt injection
 * **Vault Agent** and **tiered revocation** make secret rotation effortless and incident containment instantaneous.
 
 ---
+
+[**← Previous: Part 4 — Policy Governance (OPA + Envoy)**](../04-policy-governance-opa/README.md) · [**🏠 Series Index**](../../README.md) · [**Next: Part 6 — Data Governance (OpenMetadata) →**](../06-data-governance-openmetadata/README.md)
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, HashiCorp Vault, LangGraph multi-agent systems, and NexaBank reference implementations.*
