@@ -4,8 +4,8 @@
 
 ![Model Governance for Enterprise AI](images/cover_model_governance_mlflow_litellm.jpg)
 
-> **📚 Enterprise AI Governance Series (Part 7 of 7 — Series Finale):**  
-> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · **07. Model Governance (MLflow + LiteLLM)** *(You are here)*
+> **📚 Enterprise AI Governance Series (Part 7 of 8):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · **07. Model Governance (MLflow + LiteLLM)** *(You are here)* · [08. Runtime & Cost Governance](../08-agent-runtime-governance/README.md)
 >
 > **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**06**](../06-data-governance-openmetadata/README.md), we locked down **human identity (Keycloak)**, **agent workload identity (SPIFFE/SPIRE)**, **fine-grained authorization (OpenFGA)**, **zero-bypass policy gates (OPA + Envoy)**, **dynamic secrets & PII encryption (HashiCorp Vault)**, and **trusted data catalogs & lineage (OpenMetadata)**. Now we tackle the intelligence layer itself: **what happens when a team wants to upgrade, swap, or re-prompt the LLM powering your production AI system?**
 
@@ -294,8 +294,12 @@ With **Part 7**, our **Enterprise AI Governance & Security Architecture Series**
 
 Together, these seven open-source architectural layers turn AI systems from fragile demos into resilient, auditable, regulator-ready enterprise platforms.
 
+> **Continue the Series — Part 8 (Agent Runtime & Cost Governance):**  
+> Once your `@champion` model is promoted, how do you contain multi-step autonomous loops at runtime—enforcing microVM sandboxing, MCP/A2A tool gates, 4-tier FinOps spend caps, dry runs, and emergency kill switches? Read the finale:  
+> 👉 [**Part 8: Agent Runtime & Cost Governance — Sandboxing, Guardrails, MCP/A2A Controls, FinOps Budgets, Kill Switches, and Dry-Run Safety**](../08-agent-runtime-governance/README.md)
+
 ---
 
-[**← Previous: Part 6 — Data Governance (OpenMetadata)**](../06-data-governance-openmetadata/README.md) · [**🏠 Series Index**](../../README.md)
+[**← Previous: Part 6 — Data Governance (OpenMetadata)**](../06-data-governance-openmetadata/README.md) · [**🏠 Series Index**](../../README.md) · [**Next: Part 8 — Agent Runtime & Cost Governance →**](../08-agent-runtime-governance/README.md)
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, MLflow, LiteLLM, DeepEval, Ragas, and NovaBank / NexaBank reference implementations.*

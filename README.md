@@ -9,6 +9,7 @@
 [![HashiCorp Vault](https://img.shields.io/badge/Secrets-HashiCorp_Vault-black.svg)](https://www.vaultproject.io/)
 [![OpenMetadata](https://img.shields.io/badge/Data_Governance-OpenMetadata-orange.svg)](https://open-metadata.org/)
 [![Model Governance](https://img.shields.io/badge/Model_Governance-MLflow_%2B_LiteLLM-0194E2.svg)](https://mlflow.org/)
+[![Runtime & FinOps](https://img.shields.io/badge/Runtime_%26_FinOps-E2B_%2B_ContextForge-0F766E.svg)](articles/08-agent-runtime-governance/README.md)
 
 > A curated, engineering-first repository of deep-dive architectural guides, real-world failure analyses, production blueprints, and hands-on implementations for securing and governing Autonomous AI Agents in enterprise environments.
 
@@ -25,22 +26,24 @@
 | **05** | [**Secrets & Credentials Governance with HashiCorp Vault: Zero Hardcoded Secrets, Dynamic DB Leases, and Transit Encryption for AI Agents**](articles/05-secrets-governance-hashicorp-vault/README.md) | Eliminating `.env` leaks, Vault architecture & Shamir Seal/Unseal, AppRole machine auth, least-privilege HCL policies, dynamic PostgreSQL users, Transit Encryption-as-a-Service, Vault Agent rotation, and 3-level revocation. | [Hands-On Lab Repo](https://github.com/data-guru0/Hashicorp-Vault---Secrets-Credentials-Governance.git) | ✅ Published |
 | **06** | [**Data Governance for AI with OpenMetadata: Cataloging, PII Classification, Data Quality, Lineage, and Data Products**](articles/06-data-governance-openmetadata/README.md) | Connecting databases (90+ connectors), 5 ingestion agents, Catalog vs. Discovery & FQN, Glossaries vs. Descriptions, Tags + OPA, Auto-PII, Profiling & Quality Incidents, Lineage, Data Domains/Products & Collaboration. | [Hands-On Lab Repo](https://github.com/data-guru0/OpenMetadata-for-Data-Governance) | ✅ Published |
 | **07** | [**Model Governance for Enterprise AI: Evaluating, Registering, Shadowing, Canarying, and Auditing LLMs with DeepEval, MLflow, and LiteLLM**](articles/07-model-governance-mlflow-litellm/README.md) | 7-week model & prompt lifecycle (Nova vs. Atlas vs. Sentinel), DeepEval & Ragas exams, cross-family judge, MLflow `@champion`/`@challenger` registry, LiteLLM shadow & canary routing, 15s auto-rollback, drift checks & SHA-256 audit chains. | [Hands-On Lab Repo](https://github.com/data-guru0/Model-Governance-Crash-Course) | ✅ Published |
+| **08** | [**Agent Runtime & Cost Governance: Sandboxing, Guardrails, MCP/A2A Controls, FinOps Budgets, Kill Switches, and Dry-Run Safety**](articles/08-agent-runtime-governance/README.md) | 10-pillar live agent governance: Firecracker/E2B/AGT sandboxing, LLM gateways, NeMo/Bedrock guardrails, IBM ContextForge MCP & A2A controls, **4-tier AI FinOps & loop circuit breakers**, HITL interrupts, memory hygiene & pre-commit dry runs. | [Runtime Governor Blueprint](articles/08-agent-runtime-governance/README.md#6-reference-implementation-a-governed-runtime-wrapper-in-python) | ✅ Published |
 
 ---
 
-## 🏗️ How the 7 Governance Layers Connect (Enterprise Banking Reference Architecture)
+## 🏗️ How the 8 Governance Layers Connect (Enterprise Banking Reference Architecture)
 
-Every article in this series builds on realistic enterprise banking scenarios (**NexaBank & NovaBank**), showing how seven open-source pillars interlock to govern autonomous AI systems from human login to LLM weights to database commit:
+Every article in this series builds on realistic enterprise banking scenarios (**NexaBank & NovaBank**), showing how eight open-source pillars interlock to govern autonomous AI systems from human login to live runtime execution to database commit:
 
 ```mermaid
 flowchart TD
     Human["01. Human User - Keycloak OIDC JWT (Roles, Groups, JML)"] --> Agent["02. AI Workload - SPIFFE and SPIRE Attestation (Short-Lived SVID + mTLS)"]
-    Model["07. Model and Prompt Governance - DeepEval + MLflow + LiteLLM (Exam, Shadow, Canary, Drift)"] -. "Serves governed @champion LLM" .-> Agent
-    Agent --> ReBAC["03. Fine-Grained Authorization - OpenFGA ReBAC (Dual Check + Maker-Checker SoD)"]
+    Model["07. Model and Prompt Governance - DeepEval + MLflow + LiteLLM (Exam, Shadow, Canary, Drift)"] -. "Serves governed @champion LLM" .-> Runtime
+    Agent --> Runtime["08. Runtime and Cost Governance - Sandbox + Guardrails + ContextForge MCP + FinOps Caps + Dry-Run"]
+    Runtime --> ReBAC["03. Fine-Grained Authorization - OpenFGA ReBAC (Dual Check + Maker-Checker SoD)"]
     ReBAC --> PEP["04. Policy Gate - Envoy PEP + OPA Rego PDP (Fail-Closed Thresholds and Risk Rules)"]
     Meta["06. Data Governance - OpenMetadata (Catalog, Quality Gates, Lineage, PII and Tier Tags)"] -. "Feeds PII and Tier 1 tags" .-> PEP
     PEP --> Vault["05. Secrets and Crypto - HashiCorp Vault (AppRole/JWT Auth, Dynamic DB Leases, Transit PII EaaS)"]
-    Vault -. "Issues gateway LLM keys" .-> Model
+    Vault -. "Issues gateway LLM and MCP keys" .-> Model
     Vault --> DB["Governed Enterprise Databases and Banking APIs"]
     Meta -. "Catalogs, profiles, and tests" .-> DB
 ```
@@ -52,6 +55,7 @@ flowchart TD
 5. **[Part 5 — Secrets Governance (HashiCorp Vault)](articles/05-secrets-governance-hashicorp-vault/README.md):** Eliminates `.env` API keys and static DB passwords across all agents—issuing 2-minute dynamic PostgreSQL roles, encrypting beneficiary accounts (`NXB-00099999`) via Transit EaaS, and rotating legacy tokens via Vault Agent.
 6. **[Part 6 — Data Governance (OpenMetadata)](articles/06-data-governance-openmetadata/README.md):** Governs the underlying databases that AI agents and fraud models consume—automating schema cataloging, PII classification (fed directly into **Part 4's OPA policies**), data quality incident alerts, and end-to-end lineage.
 7. **[Part 7 — Model Governance (MLflow + LiteLLM + DeepEval)](articles/07-model-governance-mlflow-litellm/README.md):** Governs the LLM & system prompt lifecycle—requiring independent Model Risk sign-off, cross-family offline exams, `@challenger` registration, zero-risk LiteLLM shadow mirroring, 15-second auto-rollback canaries, weekly drift probes, and PostgreSQL hash-chained audit logs.
+8. **[Part 8 — Agent Runtime & Cost Governance](articles/08-agent-runtime-governance/README.md):** Wraps the live `Think → Act → Observe` loop in risk-matched sandboxes (`Firecracker`/`E2B`/`AGT`), multi-stage guardrails, **IBM ContextForge** MCP & A2A controls, **4-tier AI FinOps spend ceilings**, duplicate-call loop breakers, durable HITL checkpoints, dry-run validation, and instant kill switches.
 
 ---
 
@@ -105,11 +109,18 @@ flowchart TD
 * **Shadow Mirroring & 15s Auto-Rollback Canaries:** Zero-latency background mirroring via LiteLLM, human review of critical judge flags, gradual `5% → 25% → 50% → 100%` rollouts, and 15-second automated rollback watchdogs.
 * **Retire Warm, Drift Checks & Immutable Audits:** Keeping `@retired` champions warm for 1-click rollback, weekly golden-set drift probes, and PostgreSQL trigger-enforced SHA-256 hash chains.
 
+### Article 08: Agent Runtime & Cost Governance
+👉 **[Read Article 08 Here](articles/08-agent-runtime-governance/README.md)**
+* **Blast-Radius Sandboxing & Guardrails:** Tiered runtime isolation (`AGT` `< 1ms` middleware → `Docker + gVisor` → `Firecracker / E2B / Daytona` microVMs) paired with LLM Gateways (`LiteLLM`, `Bifrost`, `Portkey`, `TensorZero`) and 3-stage input/tool/output guardrails (`NeMo`, `Guardrails AI`, `Bedrock`).
+* **MCP & A2A Protocol Governance:** Filtering external tool visibility and brokering OAuth via **IBM ContextForge (`mcp-context-forge`)**, plus SPIFFE mTLS and `max_hops` limits on cross-framework **A2A** delegation.
+* **AI Agent FinOps & Cost Circuit Breakers:** Defeating `O(N^2)` context bloat and Denial-of-Wallet attacks with **4-tier spend budgets** (`per-call`, `per-run $`, `per-tenant`, `per-agent`), 20B→120B model cascading, prefix/semantic caching, and 3× duplicate-call loop breakers.
+* **Kill Switches, HITL, Memory & Dry Runs:** Sub-second Redis/Vault/Gateway kill switches, durable `interrupt()` HITL checkpoints, tenant-scoped `Redis`/`Qdrant` memory hygiene, and pre-commit `dry_run=True` validation.
+
 ---
 
-## 🛠️ Companion Hands-On Labs
+## 🛠️ Companion Hands-On Labs & Reference Blueprints
 
-Every article is paired with a reproducible Docker Compose laboratory so you can test attacks, policy denials, dynamic leases, lineage graphs, and canary rollbacks locally:
+Every article is paired with a reproducible Docker Compose laboratory or reference implementation so you can test attacks, policy denials, dynamic leases, lineage graphs, canary rollouts, and runtime budget circuit breakers locally:
 
 | Part | Lab Stack | Location |
 | :-: | :--- | :--- |
@@ -120,6 +131,7 @@ Every article is paired with a reproducible Docker Compose laboratory so you can
 | **05** | HashiCorp Vault (KV v2, Dynamic Postgres, Transit, Vault Agent) + LangGraph | [Hashicorp-Vault---Secrets-Credentials-Governance](https://github.com/data-guru0/Hashicorp-Vault---Secrets-Credentials-Governance.git) |
 | **06** | OpenMetadata 2.0.5 + Airflow + Elasticsearch + 3 Seeded NexaBank Postgres DBs | [OpenMetadata-for-Data-Governance](https://github.com/data-guru0/OpenMetadata-for-Data-Governance) |
 | **07** | LiteLLM Gateway + MLflow 3.18 + DeepEval + Governance Console + Postgres 17 | [Model-Governance-Crash-Course](https://github.com/data-guru0/Model-Governance-Crash-Course) |
+| **08** | Python `AgentRunGovernor` (FinOps Cap + Loop Breaker + Kill Switch + Dry-Run + HITL) | [`articles/08-agent-runtime-governance/README.md`](articles/08-agent-runtime-governance/README.md#6-reference-implementation-a-governed-runtime-wrapper-in-python) |
 
 To spin up the **Part 1** laboratory directly from this repository:
 
@@ -135,7 +147,7 @@ docker compose up -d
 ```text
 ├── .gitignore                                 <-- Ignores *.excalidraw, local notes, logs, system files
 ├── LICENSE                                    <-- MIT License
-├── README.md                                  <-- Master series index & 7-layer architecture overview
+├── README.md                                  <-- Master series index & 8-layer architecture overview
 └── articles/
     ├── 01-ai-and-identity-governance/
     │   ├── README.md                          <-- Part 1: AI Governance, Keycloak IAM & OPA
@@ -156,8 +168,11 @@ docker compose up -d
     ├── 06-data-governance-openmetadata/
     │   ├── README.md                          <-- Part 6: Data Governance with OpenMetadata
     │   └── images/                            <-- 1:1 Hand-drawn whiteboard cover & 3 cheat sheets
-    └── 07-model-governance-mlflow-litellm/
-        ├── README.md                          <-- Part 7: Model Governance with MLflow & LiteLLM
+    ├── 07-model-governance-mlflow-litellm/
+    │   ├── README.md                          <-- Part 7: Model Governance with MLflow & LiteLLM
+    │   └── images/                            <-- 1:1 Hand-drawn whiteboard cover & 3 cheat sheets
+    └── 08-agent-runtime-governance/
+        ├── README.md                          <-- Part 8: Agent Runtime & Cost Governance
         └── images/                            <-- 1:1 Hand-drawn whiteboard cover & 3 cheat sheets
 ```
 

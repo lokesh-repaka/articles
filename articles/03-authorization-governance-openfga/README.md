@@ -4,8 +4,8 @@
 
 ![Authorization Governance with OpenFGA](images/cover_authorization_governance_openfga.jpg)
 
-> **📚 Enterprise AI Governance Series (Part 3 of 7):**  
-> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · **03. Authorization (OpenFGA)** *(You are here)* · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md)
+> **📚 Enterprise AI Governance Series (Part 3 of 8):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · **03. Authorization (OpenFGA)** *(You are here)* · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md) · [08. Runtime & Cost Governance](../08-agent-runtime-governance/README.md)
 >
 > **Series Context:** In [**Part 1**](../01-ai-and-identity-governance/README.md), we established **Human Identity** with Keycloak. In [**Part 2**](../02-agent-identity-governance-spiffe-spire/README.md), we established cryptographic **Agent Workload Identity** with SPIFFE & SPIRE—and ended with a hardcoded 1-line `ALLOWED_IDS` Python set that breaks down at enterprise scale. Here in **Part 3**, we replace hardcoded allowlists with **OpenFGA** to answer: **which specific resources are this human AND this AI agent actually permitted to touch?**
 
