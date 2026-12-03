@@ -1,13 +1,13 @@
 # Agent Runtime & Cost Governance: Sandboxing, Guardrails, MCP/A2A Controls, FinOps Budgets, Kill Switches, and Dry-Run Safety
 
-*Part 8 of the Enterprise AI Governance Series: governing what autonomous AI agents actually do while running—combining microVM sandboxing, LLM gateways, multi-stage guardrails, IBM ContextForge MCP governance, A2A hop controls, AI Agent FinOps & cost circuit breakers, durable HITL checkpoints, memory hygiene, and pre-commit dry runs.*
+*Part 9 of the Enterprise AI Governance Series: governing what autonomous AI agents actually do while running—combining microVM sandboxing, LLM gateways, multi-stage guardrails, IBM ContextForge MCP governance, A2A hop controls, AI Agent FinOps & cost circuit breakers, durable HITL checkpoints, memory hygiene, and pre-commit dry runs.*
 
 ![Agent Runtime & Cost Governance](images/cover_agent_runtime_governance.jpg)
 
-> **📚 Enterprise AI Governance Series (Part 8 of 8 — Series Finale):**  
-> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md) · **08. Agent Runtime & Cost Governance** *(You are here)*
+> **📚 Enterprise AI Governance Series (Part 9 of 9 — Series Finale):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md) · [08. Prompt Governance](../08-prompt-governance/README.md) · **09. Agent Runtime & Cost Governance** *(You are here)*
 >
-> **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**07**](../07-model-governance-mlflow-litellm/README.md), we secured identities (**Keycloak**, **SPIFFE/SPIRE**), permissions (**OpenFGA**), network policy gates (**OPA + Envoy**), dynamic credentials (**HashiCorp Vault**), trusted datasets (**OpenMetadata**), and model rollouts (**MLflow + LiteLLM + DeepEval**). Now we close the loop on the live execution environment itself: **how do you contain, budget, supervise, and halt an autonomous multi-step AI agent *while it is actively running*?**
+> **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**08**](../08-prompt-governance/README.md), we secured identities (**Keycloak**, **SPIFFE/SPIRE**), permissions (**OpenFGA**), network policy gates (**OPA + Envoy**), dynamic credentials (**HashiCorp Vault**), trusted datasets (**OpenMetadata**), and governed model & prompt rollouts (**MLflow + LiteLLM + DeepEval**). Now we close the loop on the live execution environment itself: **how do you contain, budget, supervise, and halt an autonomous multi-step AI agent *while it is actively running*?**
 
 ---
 
@@ -32,7 +32,7 @@
    - [Custom Domain Safeguards: Pre-Commit Dry Runs](#custom-domain-safeguards-pre-commit-dry-runs)
 6. [Reference Implementation: A Governed Runtime Wrapper in Python](#6-reference-implementation-a-governed-runtime-wrapper-in-python)
 7. [Right-Sizing Runtime Controls by Risk Tier & Production Checklist](#7-right-sizing-runtime-controls-by-risk-tier--production-checklist)
-8. [Conclusion: The Complete 8-Layer Enterprise AI Governance Stack](#8-conclusion-the-complete-8-layer-enterprise-ai-governance-stack)
+8. [Conclusion: The Complete 9-Layer Enterprise AI Governance Stack](#8-conclusion-the-complete-9-layer-enterprise-ai-governance-stack)
 
 ---
 
@@ -301,9 +301,9 @@ Not every AI application needs Firecracker microVMs and manual human approvals o
 
 ---
 
-## 8. Conclusion: The Complete 8-Layer Enterprise AI Governance Stack
+## 8. Conclusion: The Complete 9-Layer Enterprise AI Governance Stack
 
-With **Part 8**, our **Enterprise AI Governance & Security Architecture Series** forms a complete, production-ready reference architecture across every layer of modern agentic AI:
+With **Part 9**, our **Enterprise AI Governance & Security Architecture Series** forms a complete, production-ready reference architecture across every layer of modern agentic AI:
 
 | Layer | Core Tooling | Core Governance Question Answered |
 | :--- | :--- | :--- |
@@ -313,13 +313,14 @@ With **Part 8**, our **Enterprise AI Governance & Security Architecture Series**
 | **4. Policy Governance** ([Part 4](../04-policy-governance-opa/README.md)) | **OPA + Envoy Proxy** | *Does this runtime tool call obey business thresholds, risk scores, and approval gates?* |
 | **5. Secrets Governance** ([Part 5](../05-secrets-governance-hashicorp-vault/README.md)) | **HashiCorp Vault** | *How are LLM keys, short-lived DB credentials, and PII encryption keys dynamically leased & rotated?* |
 | **6. Data Governance** ([Part 6](../06-data-governance-openmetadata/README.md)) | **OpenMetadata** | *Where did our data come from, who owns it, is PII classified, and is its quality verified?* |
-| **7. Model Governance** ([Part 7](../07-model-governance-mlflow-litellm/README.md)) | **MLflow + LiteLLM + DeepEval** | *Was this LLM + prompt evaluated fairly, shadowed safely, canaried with auto-rollback, and checked for drift?* |
-| **8. Runtime & Cost Governance** *(This Article)* | **E2B / ContextForge / NeMo / FinOps** | *Is the live agent loop sandboxed, guardrail-checked, MCP/A2A-scoped, budget-capped, dry-run verified, and kill-switchable?* |
+| **7. Model Governance** ([Part 7](../07-model-governance-mlflow-litellm/README.md)) | **MLflow + LiteLLM + DeepEval** | *Was this LLM evaluated fairly, shadowed safely, canaried with auto-rollback, and checked for drift?* |
+| **8. Prompt Governance** ([Part 8](../08-prompt-governance/README.md)) | **MLflow Prompt Registry + CI** | *Was this system prompt PR-reviewed, CI-tested, registered immutably, and alias-ready for 1s rollback?* |
+| **9. Runtime & Cost Governance** *(This Article)* | **E2B / ContextForge / NeMo / FinOps** | *Is the live agent loop sandboxed, guardrail-checked, MCP/A2A-scoped, budget-capped, dry-run verified, and kill-switchable?* |
 
-When all eight layers work in concert, enterprises don't have to choose between moving fast with autonomous AI agents and staying secure, solvent, and compliant—governance becomes the highway that lets AI run safely at production speed.
+When all nine layers work in concert, enterprises don't have to choose between moving fast with autonomous AI agents and staying secure, solvent, and compliant—governance becomes the highway that lets AI run safely at production speed.
 
 ---
 
-[**← Previous: Part 7 — Model Governance (MLflow + LiteLLM)**](../07-model-governance-mlflow-litellm/README.md) · [**🏠 Series Index**](../../README.md)
+[**← Previous: Part 8 — Prompt Governance**](../08-prompt-governance/README.md) · [**🏠 Series Index**](../../README.md)
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, Agent Governance Toolkit, IBM ContextForge, LiteLLM FinOps, and NexaBank / NovaBank reference implementations.*

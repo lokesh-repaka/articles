@@ -4,8 +4,8 @@
 
 ![Secrets & Credentials Governance with HashiCorp Vault](images/cover_secrets_governance_hashicorp_vault.jpg)
 
-> **📚 Enterprise AI Governance Series (Part 5 of 8):**  
-> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · **05. Secrets Governance (Vault)** *(You are here)* · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md) · [08. Runtime & Cost Governance](../08-agent-runtime-governance/README.md)
+> **📚 Enterprise AI Governance Series (Part 5 of 9):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · **05. Secrets Governance (Vault)** *(You are here)* · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md) · [08. Prompt Governance](../08-prompt-governance/README.md) · [09. Runtime & Cost Governance](../09-agent-runtime-governance/README.md)
 >
 > **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**04**](../04-policy-governance-opa/README.md), we built human IAM (**Keycloak**), agent workload identity (**SPIFFE/SPIRE**), fine-grained authorization (**OpenFGA**), and zero-bypass policy enforcement (**OPA + Envoy**). Yet in those earlier labs, containers still relied on static database passwords or `.env` `GROQ_API_KEY` files to bootstrap. Here in **Part 5**, we eliminate static `.env` secrets altogether—governing LLM keys, short-lived PostgreSQL leases, and PII encryption using **HashiCorp Vault**.
 
