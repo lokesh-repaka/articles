@@ -2,8 +2,8 @@
 
 *Part 1 of the Enterprise AI Governance Series: real-world agent postmortems, Identity Governance & Administration (IGA) fundamentals, Human IAM with Keycloak, and deterministic policy gates.*
 
-> **📚 Enterprise AI Governance Series (Part 1 of 6):**  
-> **01. Human Identity (Keycloak)** *(You are here)* · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
+> **📚 Enterprise AI Governance Series (Part 1 of 7):**  
+> **01. Human Identity (Keycloak)** *(You are here)* · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md)
 
 ---
 
@@ -27,7 +27,7 @@
    - [2. Deterministic Policy Gate (`policies/governance.rego`)](#2-deterministic-policy-gate-policiesgovernancerego)
    - [3. Governed FastAPI Backend (`main.py`)](#3-governed-fastapi-backend-mainpy)
 8. [The Production AI Governance Checklist](#8-the-production-ai-governance-checklist)
-9. [What's Next: Building the Complete 6-Layer Governance Stack](#9-whats-next-building-the-complete-6-layer-governance-stack)
+9. [What's Next: Building the Complete 7-Layer Governance Stack](#9-whats-next-building-the-complete-7-layer-governance-stack)
 10. [Conclusion](#10-conclusion)
 
 ---
@@ -529,15 +529,16 @@ Before shipping an autonomous agent or AI-assisted feature to production, audit 
 
 ---
 
-## 9. What's Next: Building the Complete 6-Layer Governance Stack
+## 9. What's Next: Building the Complete 7-Layer Governance Stack
 
-Human IAM with Keycloak and basic SQL destruction lockouts are only **Layer 1** of enterprise AI governance. Across the remaining five parts of this series, we progressively harden every boundary around our banking AI agents (**NexaBank**):
+Human IAM with Keycloak and basic SQL destruction lockouts are only **Layer 1** of enterprise AI governance. Across the remaining six parts of this series, we progressively harden every boundary around our banking AI systems (**NexaBank / NovaBank**):
 
 * 👉 [**Part 2 — Agent Identity Governance with SPIFFE & SPIRE:**](../02-agent-identity-governance-spiffe-spire/README.md) Cryptographically attesting containerized AI agents via OS kernel attributes and Mutual TLS (mTLS) so rogue agents can never impersonate trusted ones.
 * 👉 [**Part 3 — Authorization Governance with OpenFGA:**](../03-authorization-governance-openfga/README.md) Enforcing fine-grained Relationship-Based Access Control (ReBAC) across **both** the Keycloak human and the SPIRE agent to stop the Confused Deputy problem.
 * 👉 [**Part 4 — Policy Governance with OPA & Envoy Proxy:**](../04-policy-governance-opa/README.md) Decoupling business rules, risk scores, and ₹50,000 approval gates into Rego enforced at a zero-bypass Envoy network proxy.
 * 👉 [**Part 5 — Secrets Governance with HashiCorp Vault:**](../05-secrets-governance-hashicorp-vault/README.md) Eliminating `.env` API keys and static DB passwords with AppRole, dynamic PostgreSQL leases, and Transit PII encryption.
 * 👉 [**Part 6 — Data Governance with OpenMetadata:**](../06-data-governance-openmetadata/README.md) Cataloging databases, auto-classifying PII columns (to feed OPA!), testing data quality, and tracing end-to-end ML feature lineage.
+* 👉 [**Part 7 — Model Governance with MLflow, LiteLLM & DeepEval:**](../07-model-governance-mlflow-litellm/README.md) Governing LLM & prompt upgrades across cross-family offline exams, `@challenger` registration, silent shadow mirroring, 15s auto-rollback canaries, and hash-chained audit logs.
 
 ---
 

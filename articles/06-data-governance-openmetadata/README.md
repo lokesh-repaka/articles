@@ -4,10 +4,10 @@
 
 ![Data Governance for AI with OpenMetadata](images/cover_data_governance_openmetadata.jpg)
 
-> **📚 Enterprise AI Governance Series (Part 6 of 6 — Series Finale):**  
-> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · **06. Data Governance (OpenMetadata)** *(You are here)*
+> **📚 Enterprise AI Governance Series (Part 6 of 7):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · **06. Data Governance (OpenMetadata)** *(You are here)* · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md)
 >
-> **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**05**](../05-secrets-governance-hashicorp-vault/README.md), we secured **human identity (Keycloak)**, **agent workload identity (SPIFFE/SPIRE)**, **fine-grained authorization (OpenFGA)**, **policy enforcement (OPA + Envoy)**, and **secrets governance (HashiCorp Vault)**. Yet even the best-secured AI agent will hallucinate, misclassify risk, or leak PII if it consumes undocumented, unverified, or corrupted tables. In **Part 6**, we complete our 6-layer architecture by governing the **data foundation itself** using **OpenMetadata**.
+> **Series Context:** Across Parts [**01**](../01-ai-and-identity-governance/README.md)–[**05**](../05-secrets-governance-hashicorp-vault/README.md), we secured **human identity (Keycloak)**, **agent workload identity (SPIFFE/SPIRE)**, **fine-grained authorization (OpenFGA)**, **policy enforcement (OPA + Envoy)**, and **secrets governance (HashiCorp Vault)**. Yet even the best-secured AI agent will hallucinate, misclassify risk, or leak PII if it consumes undocumented, unverified, or corrupted tables. Here in **Part 6**, we govern the **data foundation itself** using **OpenMetadata**—before governing the **LLM & prompt replacement lifecycle** in [**Part 7**](../07-model-governance-mlflow-litellm/README.md).
 
 ---
 
@@ -248,10 +248,14 @@ To see how tightly these six open-source pillars interlock, trace what happens w
 5. **Zero-Bypass Policy Enforcement ([Envoy + OPA — Part 4](../04-policy-governance-opa/README.md)):** Envoy pauses the outgoing tool call on its egress listener and queries OPA over gRPC. OPA evaluates `tools.rego` against its AI Agent Inventory, OpenMetadata `PII`/`Tier 1` asset tags, risk score, environment, and manager-approval state—failing closed (`403`) on any violation.
 6. **Just-in-Time Credentials & PII Encryption ([HashiCorp Vault — Part 5](../05-secrets-governance-hashicorp-vault/README.md)):** Once approved, `payment-agent` uses its Vault token to fetch the LLM/core-banking credentials, leases a 5-minute dynamic PostgreSQL role (`v-approle-payments-...`), and encrypts beneficiary account `NXB-00099999` through `transit/encrypt/nexabank-pii` (`vault:v1:...`) so raw PII and encryption keys never touch application storage.
 
-When all six layers work together, autonomous AI agents stop being fragile prototypes held together by prompt instructions and `.env` files—and become auditable, compliant, production-grade enterprise systems.
+When all six data, identity, policy, and secrets layers work together, autonomous AI agents stop being fragile prototypes held together by prompt instructions and `.env` files—and become auditable, compliant, production-grade enterprise systems.
+
+> **Continue the Series — Part 7 (Model & Prompt Governance):**  
+> Once your data, identities, policies, and secrets are governed, how do you safely upgrade or replace the underlying LLM itself without regressions, over-refusals, or latency/cost spikes? Read the next article:  
+> 👉 [**Part 7: Model Governance for Enterprise AI — Evaluating, Registering, Shadowing, Canarying, and Auditing LLMs with DeepEval, MLflow, and LiteLLM**](../07-model-governance-mlflow-litellm/README.md)
 
 ---
 
-[**← Previous: Part 5 — Secrets Governance (HashiCorp Vault)**](../05-secrets-governance-hashicorp-vault/README.md) · [**🏠 Series Index**](../../README.md)
+[**← Previous: Part 5 — Secrets Governance (HashiCorp Vault)**](../05-secrets-governance-hashicorp-vault/README.md) · [**🏠 Series Index**](../../README.md) · [**Next: Part 7 — Model Governance (MLflow + LiteLLM) →**](../07-model-governance-mlflow-litellm/README.md)
 
 *Written by Lokesh Repaka. Inspired by enterprise AI governance architectures, OpenMetadata, and NexaBank reference implementations.*

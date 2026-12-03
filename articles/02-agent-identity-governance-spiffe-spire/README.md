@@ -4,8 +4,8 @@
 
 ![Agent Identity Governance with SPIFFE & SPIRE](images/cover_agent_identity_spiffe_spire.jpg)
 
-> **📚 Enterprise AI Governance Series (Part 2 of 6):**  
-> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · **02. Agent Identity (SPIFFE/SPIRE)** *(You are here)* · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
+> **📚 Enterprise AI Governance Series (Part 2 of 7):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · **02. Agent Identity (SPIFFE/SPIRE)** *(You are here)* · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · [04. Policy Governance (OPA + Envoy)](../04-policy-governance-opa/README.md) · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md)
 >
 > **Series Context:** In [**Part 1**](../01-ai-and-identity-governance/README.md), we established why natural language prompt rules fail as security boundaries and built **Human Identity Governance** with Keycloak. Now we tackle the other half of the identity equation: **cryptographically verifying the AI agents and workloads themselves**.
 

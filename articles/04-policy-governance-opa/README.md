@@ -4,8 +4,8 @@
 
 ![Policy Governance with OPA & Envoy Proxy](images/cover_policy_governance_opa_envoy.jpg)
 
-> **📚 Enterprise AI Governance Series (Part 4 of 6):**  
-> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · **04. Policy Governance (OPA + Envoy)** *(You are here)* · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md)
+> **📚 Enterprise AI Governance Series (Part 4 of 7):**  
+> [01. Human Identity (Keycloak)](../01-ai-and-identity-governance/README.md) · [02. Agent Identity (SPIFFE/SPIRE)](../02-agent-identity-governance-spiffe-spire/README.md) · [03. Authorization (OpenFGA)](../03-authorization-governance-openfga/README.md) · **04. Policy Governance (OPA + Envoy)** *(You are here)* · [05. Secrets Governance (Vault)](../05-secrets-governance-hashicorp-vault/README.md) · [06. Data Governance (OpenMetadata)](../06-data-governance-openmetadata/README.md) · [07. Model Governance (MLflow + LiteLLM)](../07-model-governance-mlflow-litellm/README.md)
 >
 > **Series Context:** In [**Part 1**](../01-ai-and-identity-governance/README.md), we established **Human Identity Governance** with Keycloak. In [**Part 2**](../02-agent-identity-governance-spiffe-spire/README.md), we established cryptographic **Agent Workload Identity** with SPIFFE & SPIRE. In [**Part 3**](../03-authorization-governance-openfga/README.md), we implemented fine-grained **Authorization Governance** with OpenFGA. Now in **Part 4**, we upgrade Part 1's in-app policy check into a zero-bypass **Envoy Proxy + OPA** architecture—enforcing organizational, financial, risk, and operational rules on *how* AI agents behave at runtime.
 
